@@ -1,0 +1,1819 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SKINZONE — CS2 Virtual Simulator</title>
+<style>
+:root{--bg:#0b0911;--panel:#171321;--panel2:#21192d;--line:#382844;--pink:#ed55d5;--violet:#a64cff;--muted:#a99db5;--white:#f8f3ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -15%,#45205c 0,transparent 38%),var(--bg);color:var(--white);font:15px Inter,Segoe UI,Arial,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer;color:inherit;border:0}button:disabled{opacity:.45;cursor:not-allowed}
+.wrap{max-width:1180px;margin:auto;padding:24px}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:12px;font-size:25px;font-weight:950;letter-spacing:-1px}.logo{width:44px;height:44px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(135deg,#a62cff,#f044b8);box-shadow:0 0 25px #c43bdb55}.brand span{color:var(--pink)}.sub{font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:3px}.balance{background:linear-gradient(110deg,#2c1740,#171321);border:1px solid #683d78;border-radius:14px;padding:12px 18px;min-width:170px}.balance small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.5px}.balance strong{font-size:24px}.layout{display:grid;grid-template-columns:220px 1fr;gap:20px}.sidebar,.content{background:#100d17;border:1px solid #30243b;border-radius:18px;padding:15px}.sidebar{height:max-content;position:sticky;top:15px}.nav{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:13px;border-radius:10px;background:transparent;color:#c5b8d0;margin:3px 0}.nav.active,.nav:hover{background:#382044;color:white;box-shadow:inset 3px 0 var(--pink)}.side-note{margin-top:22px;padding:13px;border-radius:12px;background:#1d1528;color:var(--muted);font-size:12px;line-height:1.5}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}.stat,.card,.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px}.stat small{display:block;color:var(--muted);font-size:11px}.stat b{font-size:22px;display:block;margin-top:5px}.heading{display:flex;justify-content:space-between;align-items:end;margin:5px 0 16px}.heading h1{font-size:23px;margin:0}.heading p{color:var(--muted);font-size:12px;margin:5px 0 0}.tag{color:#e98cff;font-size:10px;letter-spacing:1px;font-weight:bold}.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:760px}.case{background:linear-gradient(145deg,#241831,#171321);border:1px solid #493153;border-radius:13px;padding:11px 13px;transition:border-color .18s,box-shadow .18s;min-width:0}.case-art{height:72px;font-size:43px;margin-bottom:4px}.case h3{font-size:13px}.case p{font-size:11px;margin-bottom:8px}.case:hover{border-color:var(--pink);box-shadow:0 5px 18px #d13cd322}.case.selected{border-color:var(--pink);box-shadow:0 0 0 1px #ed55d566,0 0 22px #ed55d522}.case-art{height:115px;display:grid;place-items:center;font-size:62px;background:radial-gradient(circle,#67307766,transparent 68%);margin-bottom:8px}.case h3{margin:5px 0;font-size:15px}.case p{margin:0 0 13px;color:var(--muted);font-size:12px}.price{color:#e8a4ff;font-weight:800}.primary{background:linear-gradient(100deg,#922bd2,#e13ab2);border-radius:9px;padding:11px 15px;font-weight:800}.primary:hover{filter:brightness(1.13)}.full{width:100%}.reel{height:88px;max-width:620px;margin:10px auto;background:#0d0a12;border:1px solid #493653;border-radius:10px;overflow:hidden;position:relative}.track{height:100%;display:flex;align-items:center;gap:6px;width:max-content;padding:6px;transform:translate3d(0,0,0);will-change:transform;backface-visibility:hidden}.tile{height:68px;width:84px;flex-shrink:0;border:1px solid #4b3b58;background:#211a2b;border-radius:8px;display:grid;place-items:center;text-align:center;padding:4px;font-size:9px;line-height:1.1}.tile i{font-style:normal;font-size:22px}.pointer{position:absolute;z-index:2;left:50%;height:100%;width:2px;background:#fff;box-shadow:0 0 12px var(--pink)}.pointer:before{content:"▼";position:absolute;top:0;left:-6px;color:var(--pink)}.track.rolling{transition:transform 3.6s cubic-bezier(.10,.78,.12,1)}.reel.spinning{border-color:#ed55d5;box-shadow:0 0 18px #ed55d544,inset 0 0 18px #ed55d522}.tile.winner{border-color:#ffd86a;box-shadow:0 0 18px #ffd86a88;transform:scale(1.04)}.result.reveal{animation:dropReveal .55s cubic-bezier(.16,1,.3,1)}@keyframes dropReveal{0%{opacity:0;transform:translateY(14px) scale(.92);filter:brightness(1.8)}100%{opacity:1;transform:translateY(0) scale(1);filter:brightness(1)}}.upgrade-stage{margin:18px 0;padding:16px;border:1px solid #493653;border-radius:14px;background:linear-gradient(145deg,#17101f,#0d0a12);text-align:center}.upgrade-duel{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin-bottom:16px}.upgrade-item{min-width:0;padding:10px;border:1px solid #493653;border-radius:11px;background:#21192d}.upgrade-item .art{font-size:38px}.upgrade-item b{display:block;font-size:11px;overflow-wrap:anywhere}.upgrade-arrow{font-size:24px;color:#ed55d5}.upgrade-meter-wrap{position:relative;padding:14px 0 22px}.upgrade-meter{height:17px;border-radius:20px;position:relative;overflow:visible;border:1px solid #ffffff33;background:#352333}.upgrade-meter-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#39d98a,#a6f36b);box-shadow:0 0 12px #39d98a66}.upgrade-marker{position:absolute;top:-9px;left:0;width:4px;height:35px;border-radius:5px;background:#fff;box-shadow:0 0 10px #fff,0 0 18px #ed55d5;transform:translateX(0);transition:left 3.1s cubic-bezier(.08,.72,.12,1);z-index:2}.upgrade-marker:after{content:'▼';position:absolute;top:-13px;left:-5px;color:#fff;font-size:13px;text-shadow:0 0 8px #ed55d5}.upgrade-meter-labels{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:7px}.upgrade-roll{font-size:13px;font-weight:800;letter-spacing:1px;color:#ed55d5;min-height:20px}.upgrade-stage.running{border-color:#ed55d5;box-shadow:0 0 22px #ed55d533}.upgrade-stage.success{border-color:#39d98a;box-shadow:0 0 22px #39d98a33}.upgrade-stage.fail{border-color:#ff5d70;box-shadow:0 0 22px #ff5d7033}@media(max-width:520px){.upgrade-duel{gap:6px}.upgrade-item{padding:7px}.upgrade-item .art{font-size:30px}}.hidden{display:none!important}.result{border:1px solid var(--pink);background:#24152f;text-align:center;padding:18px;border-radius:14px;margin-top:14px}.result .big{font-size:55px}.inventory{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.skin{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}.skin .art{font-size:36px;text-align:center;padding:8px}.skin strong{font-size:12px;display:block}.rarity{font-size:10px;font-weight:bold;margin-top:7px}.muted{color:var(--muted)}.roulette{max-width:550px}.roulette-wheel{font-size:48px;text-align:center;padding:28px;background:#0d0a12;border-radius:12px;margin:14px 0}.choices{display:flex;gap:10px}.choice{flex:1;background:#2a2033;border:1px solid #594364;border-radius:9px;padding:12px}.choice.active{border-color:var(--pink);background:#49234f}.profile{display:grid;grid-template-columns:130px 1fr;gap:18px;align-items:center}.avatar{height:115px;width:130px;border-radius:16px;background:linear-gradient(135deg,#602d81,#d33ba8);display:grid;place-items:center;font-size:55px;overflow:hidden;position:relative}.avatar img{width:100%;height:100%;object-fit:cover;display:block}.avatar-upload{display:inline-flex;align-items:center;gap:8px;margin-top:9px;padding:9px 12px;border:1px solid #684778;border-radius:9px;background:#241831;color:#f8f3ff;font-size:12px;font-weight:700;cursor:pointer}.avatar-upload:hover{border-color:var(--pink)}.avatar-upload input{display:none}
+.avatar.decor-neon{outline:3px solid #ed55d5;box-shadow:0 0 18px #ed55d588}
+.avatar.decor-gold{outline:3px solid #e8bd58;box-shadow:0 0 18px #e8bd588}
+.avatar.decor-aura{outline:3px solid #8b5cff;box-shadow:0 0 10px #8b5cff,0 0 28px #ed55d5}
+
+.avatar.decor-ice{outline:3px solid #6de7ff;box-shadow:0 0 12px #42dfff,0 0 26px #42dfff88}
+.avatar.decor-ember{outline:3px solid #ff8248;box-shadow:0 0 12px #ff5b32,0 0 27px #ff8a3d99}
+.avatar.decor-mint{outline:3px solid #67ffc1;box-shadow:0 0 12px #39eaa0,0 0 26px #39eaa088}
+.avatar.decor-yinyang{border:3px solid transparent;background:linear-gradient(#100d17,#100d17) padding-box,conic-gradient(from 0deg,#09090d,#555566,#d7d7e4,#242432,#09090d) border-box;box-shadow:0 0 13px #bfc1d966,0 0 30px #7777a855}
+.avatar.decor-yinyang:after{content:"☯";position:absolute;right:5px;bottom:3px;display:grid;place-items:center;width:29px;height:29px;font-size:27px;line-height:1;color:#e9e9f4;text-shadow:0 0 8px #fff,0 0 22px #b8b8d8;pointer-events:none;animation:yinShimmer 4s ease-in-out infinite}
+.avatar.decor-pickem{outline:3px solid #e8bd58;box-shadow:0 0 12px #e8bd58,0 0 28px #e8bd5888}
+.avatar.decor-pickem:after{content:"🏆";position:absolute;right:4px;bottom:3px;font-size:27px;line-height:1;text-shadow:0 0 8px #ffd86a,0 2px 4px #000;filter:drop-shadow(0 0 5px #ffcf54);pointer-events:none;animation:trophyGlow 2.8s ease-in-out infinite}
+@keyframes trophyGlow{0%,100%{filter:drop-shadow(0 0 3px #ffcf54);transform:translateY(0)}50%{filter:drop-shadow(0 0 11px #fff0a0);transform:translateY(-2px)}}
+@keyframes yinShimmer{0%,100%{filter:brightness(.75) drop-shadow(0 0 4px #7777a8);transform:rotate(-8deg) scale(.96)}50%{filter:brightness(1.45) drop-shadow(0 0 13px #e6e6ff);transform:rotate(8deg) scale(1.04)}}
+
+.profile-decorations{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.decoration-btn{background:#241831;border:1px solid #594364;border-radius:9px;padding:9px 12px;font-size:12px}
+.decoration-btn.active{border-color:var(--pink);background:#49234f}
+.input{background:#0d0a12;color:white;border:1px solid var(--line);padding:11px;border-radius:8px;width:100%;margin:8px 0}
+.pick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.pick-team{display:flex;align-items:center;gap:10px;text-align:left;background:#21192d;border:1px solid #493153;border-radius:10px;padding:11px;min-width:0}
+.pick-team.selected{border-color:var(--pink);background:#382044;box-shadow:0 0 0 1px #ed55d544}
+.pick-team input{accent-color:#ed55d5;width:17px;height:17px;flex-shrink:0}
+.pick-team span{font-weight:750;font-size:13px;overflow-wrap:anywhere}
+.pick-select{background:#0d0a12;color:white;border:1px solid var(--line);padding:11px;border-radius:9px;width:100%;margin:7px 0}
+.pick-stat{background:#21192d;border:1px solid #493153;border-radius:11px;padding:12px}
+.pick-stat b{font-size:20px;display:block;margin-top:4px}
+.pick-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pick-table{width:100%;border-collapse:collapse;font-size:13px}
+.pick-table th,.pick-table td{padding:10px;text-align:left;border-bottom:1px solid var(--line)}
+.pick-table th{color:var(--muted);font-size:10px;letter-spacing:1px}
+@media(max-width:760px){.pick-grid{grid-template-columns:1fr}.pick-board{grid-template-columns:1fr}}
+.market-tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.market-tabs .choice{flex:0 0 auto}
+.market-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.market-bar .input{margin:0;flex:1;min-width:160px}
+.market-badge{font-size:11px;padding:6px 10px;border-radius:20px;background:#21192d;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.market-badge.on{color:#39d98a;border-color:#39d98a66}
+.market-badge.off{color:#ff5d70;border-color:#ff5d7066}
+.seller{font-size:11px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
+.lot-status{font-size:10px;font-weight:bold;letter-spacing:1px;margin-top:6px}
+.sell-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.sell-row .primary{padding:8px 4px;font-size:10px;margin:0}
+.market-btn{background:#241831;border:1px solid #ed55d5;border-radius:9px;font-weight:800}
+.market-btn:hover{background:#382044}
+.footer{text-align:center;color:#766c80;font-size:11px;margin:22px 0 5px}
+@media(max-width:760px){.wrap{padding:13px}.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;padding:7px}.nav{white-space:nowrap;width:auto;padding:10px}.side-note{display:none}.cases{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.case{padding:9px}.case-art{height:62px;font-size:38px}.inventory{grid-template-columns:repeat(2,1fr)}.top{align-items:flex-start}.balance{min-width:130px;padding:10px}.balance strong{font-size:19px}.stats{gap:7px}.stat{padding:10px}.stat b{font-size:18px}}
+
+.auth-overlay{position:fixed;top:0;right:0;bottom:0;left:0;z-index:1000;background:rgba(5,3,9,.96);display:flex;align-items:center;justify-content:center;padding:18px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.auth-overlay .auth-card{margin:auto}
+.auth-overlay button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;position:relative;z-index:1}
+@media(max-height:640px){.auth-overlay{align-items:flex-start}}
+.auth-card{width:min(440px,100%);background:linear-gradient(145deg,#241831,#100d17);border:1px solid #684778;border-radius:20px;padding:24px;box-shadow:0 20px 80px #0009}
+.auth-card h2{margin:0 0 7px;font-size:25px}.auth-card p{color:var(--muted);font-size:13px;line-height:1.5}.auth-card .input{margin:7px 0 12px}.auth-actions{display:flex;gap:8px;margin-top:12px}.auth-actions button{flex:1}.auth-error{min-height:20px;color:#ff8798;font-size:12px}.account-tools{display:flex;gap:8px;align-items:center}.account-btn{background:#241831;border:1px solid #684778;border-radius:9px;padding:10px 12px;font-size:12px;font-weight:800}.account-email{max-width:180px;overflow:hidden;text-overflow:ellipsis;color:var(--muted);font-size:11px}
+@media(max-width:520px){.auth-card{padding:18px}.account-email{display:none}.top{flex-wrap:wrap;gap:10px}.brand{font-size:21px}.account-tools{flex:1 1 auto;justify-content:flex-end;min-width:0}.account-btn{padding:8px 10px;font-size:11px}.balance{min-width:0!important;padding:8px 10px!important}.balance strong{font-size:17px!important}}
+html,body{max-width:100%;overflow-x:hidden}
+
+/* ===== CHAT ===== */
+.chat-wrap{display:grid;grid-template-columns:230px minmax(0,1fr);gap:12px;height:620px}
+.chat-side{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px;overflow-y:auto;min-height:0}
+.chat-side .input{margin:0 0 8px;padding:9px;font-size:13px}
+.chat-conv{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:9px 10px;border-radius:9px;background:transparent;color:#c5b8d0;margin:2px 0;font-size:13px}
+.chat-conv.active,.chat-conv:hover{background:#382044;color:#fff}
+.chat-conv.active{box-shadow:inset 3px 0 var(--pink)}
+.chat-conv .cn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.dot{width:8px;height:8px;border-radius:50%;background:#5b4a66;flex:none}.dot.on{background:#39d98a;box-shadow:0 0 6px #39d98a}
+.unread{margin-left:auto;background:var(--pink);color:#fff;border-radius:10px;font-size:10px;padding:1px 6px;font-weight:800;flex:none}
+.chat-sep{font-size:10px;letter-spacing:1.5px;color:var(--muted);margin:10px 4px 4px}
+.chat-main{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:14px;min-width:0;min-height:0;overflow:hidden}
+.chat-head{padding:12px 14px;border-bottom:1px solid var(--line);font-weight:800;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.chat-head small{color:var(--muted);font-weight:400}
+.chat-head .decoration-btn{margin-left:auto}
+.chat-log{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;min-height:0}
+.chat-empty{margin:auto;text-align:center;color:var(--muted);font-size:13px;max-width:320px;line-height:1.5}
+.msg{max-width:78%;padding:8px 11px;border-radius:12px;background:#21192d;border:1px solid #382844;align-self:flex-start;overflow-wrap:anywhere}
+.msg.me{align-self:flex-end;background:#3a1f4d;border-color:#683d78}
+.msg .who{font-size:11px;color:#e98cff;font-weight:700;margin-bottom:3px;display:flex;align-items:center;gap:6px}
+.msg .who[data-dm]{cursor:pointer}.msg .who[data-dm]:hover{text-decoration:underline}
+.msg .time{font-size:10px;color:var(--muted);font-weight:400}
+.msg-del{background:transparent;color:var(--muted);font-size:11px;padding:0 2px;margin-left:auto}.msg-del:hover{color:#ff5d70}
+.msg .txt{white-space:pre-wrap;line-height:1.4}
+.msg.big .txt{font-size:24px;line-height:1.3}
+.msg img{display:block;max-width:100%;max-height:280px;border-radius:8px;margin-top:6px;cursor:zoom-in}
+.chat-compose{border-top:1px solid var(--line);padding:10px;position:relative}
+.chat-row{display:flex;gap:8px;align-items:center}
+.chat-row .input{margin:0;flex:1;min-width:0}
+.chat-row .primary{padding:11px 16px;flex:none}
+.chat-icon{background:#241831;border:1px solid #684778;border-radius:9px;padding:10px 12px;font-size:14px;flex:none;cursor:pointer;white-space:nowrap}
+.chat-icon:hover{background:#382044}.chat-icon input{display:none}
+.emoji-pop{position:absolute;bottom:64px;left:10px;width:min(440px,calc(100% - 20px));background:#171321;border:1px solid #684778;border-radius:12px;padding:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;z-index:5;box-shadow:0 10px 40px #000a;max-height:260px;overflow-y:auto}
+.emoji-pop button{background:#21192d;border:1px solid #382844;border-radius:8px;padding:8px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.emoji-pop button:hover{border-color:var(--pink)}
+.chat-prev{display:flex;align-items:center;gap:10px;margin-bottom:8px}.chat-prev img{height:60px;border-radius:8px;border:1px solid var(--line)}
+.lightbox{position:fixed;top:0;right:0;bottom:0;left:0;z-index:900;background:rgba(0,0,0,.9);display:grid;place-items:center;cursor:zoom-out;padding:14px}
+.lightbox img{max-width:94vw;max-height:92vh;border-radius:10px}
+@media(max-width:760px){.chat-wrap{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);height:78vh}.chat-side{display:flex;flex-wrap:wrap;gap:6px;max-height:150px}.chat-side .input{flex:1 1 100%}.chat-side #chatList{display:flex;gap:6px;overflow-x:auto;flex:1 1 100%}.chat-sep{display:none}.chat-conv{width:auto;white-space:nowrap;background:#21192d}.msg{max-width:90%}}
+
+/* ===== VOICE ===== */
+.voice-bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.voice-bar .primary{padding:9px 14px}
+.voice-dock{position:fixed;right:14px;bottom:14px;width:min(310px,calc(100vw - 28px));z-index:800;background:linear-gradient(145deg,#241831,#120e1a);border:1px solid #8051a0;border-radius:14px;padding:11px;box-shadow:0 12px 40px #000b}
+.vd-title{font-weight:800;font-size:13px;display:flex;justify-content:space-between;gap:8px;margin-bottom:8px}.vd-title small{color:var(--muted);font-weight:400}
+.vd-list{display:flex;flex-direction:column;gap:5px;max-height:190px;overflow-y:auto;margin-bottom:9px}
+.vchip{display:flex;align-items:center;gap:8px;font-size:12px;background:#21192d;border:1px solid #382844;border-radius:9px;padding:5px 8px}
+.vchip .vav{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#a62cff,#f044b8);font-weight:800;font-size:12px;flex:none;transition:box-shadow .12s}
+.vchip.speak{border-color:#39d98a}.vchip.speak .vav{box-shadow:0 0 0 3px #39d98a,0 0 12px #39d98a}
+.vchip .vn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
+.vd-wait{color:var(--muted);font-size:12px;padding:4px 2px}
+.vd-ctl{display:flex;gap:6px}.vd-ctl button{flex:1;background:#241831;border:1px solid #684778;border-radius:9px;padding:8px 6px;font-size:12px;font-weight:700}.vd-ctl button:hover{background:#382044}.vd-ctl .off{border-color:#ff5d70;color:#ff8798}.vd-ctl .vd-leave{flex:0 0 44px;background:#4a1626;border-color:#ff5d70}
+.call-banner{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:950;display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;background:linear-gradient(145deg,#2c1740,#171321);border:1px solid var(--pink);border-radius:14px;padding:12px 16px;box-shadow:0 12px 50px #000c,0 0 24px #ed55d544;max-width:calc(100vw - 24px);animation:ringPulse 1.2s infinite}
+.call-banner .primary{padding:8px 14px}.call-banner .decline{background:#4a1626;border:1px solid #ff5d70;border-radius:9px;padding:8px 14px;font-weight:800}
+@keyframes ringPulse{50%{box-shadow:0 12px 50px #000c,0 0 38px #ed55d5aa}}
+.voice-toast{position:fixed;right:14px;bottom:14px;z-index:850;background:#171321;border:1px solid #684778;border-radius:10px;padding:10px 14px;font-size:12px;max-width:min(310px,calc(100vw - 28px));box-shadow:0 8px 30px #000a}
+.voice-dock:not(.hidden)~.voice-toast{bottom:auto;top:14px}
+
+/* ===== LEADERBOARD ===== */
+.lb-me{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:linear-gradient(110deg,#2c1740,#171321);border:1px solid #683d78;border-radius:14px;padding:12px 16px;margin-bottom:12px}
+.lb-me b{font-size:22px;color:#ffd86a}
+.lb-list{display:flex;flex-direction:column;gap:6px}
+.lb-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:9px 12px}
+.lb-row.me{border-color:var(--pink);background:#2a1838;box-shadow:0 0 0 1px #ed55d544}
+.lb-row.top1{border-color:#ffd86a88}.lb-row.top2{border-color:#cfd6e688}.lb-row.top3{border-color:#d9895a88}
+.lb-rank{font-weight:900;font-size:16px;text-align:center;color:var(--muted)}
+.lb-name{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-sub{font-size:11px;color:var(--muted);font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-val{font-weight:900;color:#e8a4ff;white-space:nowrap}
+.lb-empty{text-align:center;color:var(--muted);padding:26px 10px;font-size:13px}
+.chat-imgload{display:block;margin-top:6px;background:#241831;border:1px solid #684778;border-radius:9px;padding:8px 12px;font-size:12px;font-weight:700}.chat-imgload:hover{background:#382044}
+
+.mini-ava{width:34px;height:34px;flex:none;border-radius:10px;background:linear-gradient(135deg,#602d81,#d33ba8);display:grid;place-items:center;font-weight:800;font-size:16px}
+.fr-row{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:9px 12px;margin-bottom:6px;cursor:pointer}.fr-row:hover{border-color:var(--pink)}.fr-main{flex:1;min-width:0}.fr-row button{flex:none}.fr-h{font-size:12px;letter-spacing:1.5px;color:var(--muted);margin:18px 0 8px}
+.clan-tag{color:#ffd86a;font-weight:900}.clan-tag.big{background:#2a1d38;border:1px solid #6b4a80;border-radius:9px;padding:8px 9px;min-width:50px;text-align:center}
+.pl-modal{position:fixed;inset:0;z-index:60;background:#000b;display:grid;place-items:center;padding:14px}.pl-card{position:relative;width:100%;max-width:460px;max-height:92vh;overflow:auto;background:var(--panel);border:1px solid #683d78;border-radius:18px;padding:20px;box-shadow:0 0 40px #a64cff33}.pl-head{display:flex;gap:14px;align-items:center;margin-bottom:14px}.pl-act{display:flex;gap:8px;flex-wrap:wrap}.pl-x{position:absolute;top:10px;right:10px;background:#241831;border-radius:8px;padding:6px 10px}
+
+.bt-row{display:grid;grid-template-columns:1fr auto 1fr 120px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}.bt-row span:nth-child(3){text-align:right}.bt-row em{font-style:normal;text-align:right;font-size:12px;font-weight:800}.bt-w{color:#ffd86a;font-weight:800}.bt-pos{color:#39d98a}.bt-neg{color:#ff5d70}.bt-odd{margin-left:auto;color:#e8a4ff;font-weight:800}.bt-live{text-align:center;padding:22px;color:#ed55d5;font-weight:800;letter-spacing:1px}
+@media(max-width:520px){.bt-row{grid-template-columns:1fr auto 1fr;}.bt-row em{grid-column:1/-1;text-align:left}}
+.tile.tick{border-color:#ed55d5;background:#2d1f3b}
+
+/* ===== OWNER ===== */
+.owner-badge{display:inline-block;font-size:9px;font-weight:900;letter-spacing:.8px;padding:2px 6px;border-radius:6px;background:linear-gradient(90deg,#ffd45a,#ff9a3d);color:#2a1600;margin-left:6px;vertical-align:middle;white-space:nowrap;text-decoration:none}
+.msg.owner{border-color:#a8822e;box-shadow:0 0 0 1px #ffcf4a2e,0 0 16px #ffb34a14}
+.msg.announce{align-self:stretch;max-width:none;background:linear-gradient(110deg,#3a2a10,#2a1630);border:1px solid #ffcf4a;box-shadow:0 0 22px #ffcf4a22}
+.msg.announce .txt{font-size:15px;font-weight:800;color:#ffe9a8}
+.msg-ban{background:transparent;color:var(--muted);font-size:11px;padding:0 2px}.msg-ban:hover{color:#ffcf4a}
+.nav.owner-nav{color:#ffd45a;border:1px solid #6b5420}.nav.owner-nav.active{background:linear-gradient(100deg,#6b4a10,#7a2f60)}
+#page-owner .heading h1{color:#ffd45a;text-shadow:0 0 18px #ffb34a55}
+.own-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;align-items:start}
+.own-card{border-color:#5e4a22}.own-card h3{margin:6px 0 4px}
+.own-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.own-row .input,.own-row select{flex:1 1 120px;min-width:0;margin:6px 0}
+.own-row .primary,.own-row .decoration-btn{margin-left:0}
+.own-quick{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.own-quick .decoration-btn{margin-left:0}
+.own-lbl{font-size:10px;letter-spacing:1.2px;color:var(--muted);margin-top:10px}
+.own-target{background:#0d0a12;border:1px dashed #6b5420;border-radius:9px;padding:10px;margin:8px 0;font-size:13px;overflow-wrap:anywhere}
+.own-pick{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:8px 10px;border-radius:9px;background:#1d1628;color:#e9def2;margin:3px 0;font-size:13px}
+.own-pick:hover{background:#382044}.own-pick .cn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.own-pick small{color:var(--muted);font-size:11px;white-space:nowrap}
+.own-ban{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}.own-ban .decoration-btn{margin-left:0}
+.own-danger{border-color:#7a2f3a!important;color:#ff9aa6}
+#ownResults{max-height:260px;overflow-y:auto}
+#page-owner select{background:#0d0a12;color:#fff;border:1px solid var(--line);padding:11px;border-radius:8px;font:inherit;font-size:13px}
+</style>
+</head>
+<body><div class="auth-overlay" id="authOverlay"><div class="auth-card"><div class="brand" style="margin-bottom:18px"><div class="logo">⚡</div><div>SKIN<span>ZONE</span><div class="sub">ONLINE PLAYER ACCOUNT</div></div></div><h2 id="authTitle">Вход в аккаунт</h2><p id="authDescription">Войди, чтобы загрузить свой баланс, инвентарь и прогресс с сервера. Данные будут доступны с любого устройства.</p><label class="muted" for="authEmail">ЭЛЕКТРОННАЯ ПОЧТА</label><input id="authEmail" class="input" type="email" autocomplete="email" placeholder="you@example.com"><label class="muted" for="authPassword">ПАРОЛЬ</label><input id="authPassword" class="input" type="password" autocomplete="current-password" placeholder="Минимум 8 символов"><div class="auth-error" id="authError" role="status"></div><button class="primary full" id="authSubmit">ВОЙТИ</button><div class="auth-actions"><button class="account-btn" id="showSignup">СОЗДАТЬ АККАУНТ</button><button class="account-btn" id="showLogin">УЖЕ ЕСТЬ АККАУНТ</button></div><button class="account-btn" id="playGuest" style="width:100%;margin-top:8px;background:transparent">ИГРАТЬ БЕЗ АККАУНТА</button><p style="font-size:10px;margin-bottom:0">Аккаунты защищены Supabase Auth. Не используй пароль от других важных сервисов.</p></div></div><div class="wrap">
+<header class="top"><div class="brand"><div class="logo">⚡</div><div>SKIN<span>ZONE</span><div class="sub">CS2 VIRTUAL SIMULATOR</div></div></div><div class="account-tools"><div class="account-email" id="accountEmail">Не авторизован</div><button class="account-btn" id="accountButton">ВОЙТИ</button><div class="balance"><small>ВАШ БАЛАНС</small><strong id="balance">5,000 CR</strong></div></div></header>
+<div class="layout"><aside class="sidebar">
+<button class="nav active" data-page="cases">📦 Открытие кейсов</button><button class="nav" data-page="roulette">🎯 Рулетка</button><button class="nav" data-page="upgrade">⬆️ Апгрейд</button><button class="nav" data-page="inventory">🎒 Инвентарь</button><button class="nav" data-page="market">🛒 Маркет</button><button class="nav" data-page="chat">💬 Чат<span class="unread hidden" id="chatBadge"></span></button><button class="nav" data-page="friends">👥 Друзья<span class="unread hidden" id="frBadge"></span></button><button class="nav" data-page="clans">🛡️ Кланы</button><button class="nav" data-page="leaders">🏅 Лидеры</button><button class="nav" data-page="quests">🏆 Миссии</button><button class="nav" data-page="profile">👤 Профиль</button><button class="nav" data-page="premium">💎 Premium</button><button class="nav" data-page="pickem">🏆 Major Pick’Em</button><button class="nav" data-page="bets">🎰 Турниры · Ставки</button><button class="nav owner-nav hidden" data-page="owner" id="ownerNav">👑 OWNER</button>
+<div class="side-note">✨ Добро пожаловать в SKINZONE!<br><br>Все кредиты и предметы виртуальные. Они не имеют денежной стоимости и не выводятся.</div></aside>
+<main class="content">
+<div class="stats"><div class="stat"><small>ОТКРЫТО КЕЙСОВ</small><b id="opened">0</b></div><div class="stat"><small>ПРЕДМЕТОВ</small><b id="count">0</b></div><div class="stat"><small>УРОВЕНЬ</small><b id="level">1</b></div></div>
+<section id="page-cases"><div class="heading"><div><h1>NEON CASES</h1><p>Выбери кейс и попробуй получить редкий предмет</p></div><span class="tag">LIVE DROP</span></div><div class="cases" id="cases"></div><div class="box" style="margin-top:12px;max-width:820px;border-color:#8051a0;background:linear-gradient(110deg,#241631,#15101d)"><div class="tag">SECRET COLLECTION</div><h3 style="margin:7px 0">👑 CYBER LEGENDS — секретный кейс</h3><p class="muted" style="font-size:12px;margin:0">Открой 10 любых кейсов, чтобы разблокировать легендарную коллекцию с редкими ножами и эксклюзивными скинами. Прогресс: <b id="legendProgress">0 / 10</b></p><div style="height:7px;background:#0d0a12;border-radius:8px;overflow:hidden;margin-top:11px"><div id="legendBar" style="height:100%;width:0%;background:linear-gradient(90deg,#922bd2,#e13ab2)"></div></div></div>
+<div class="box" style="margin-top:12px;padding:12px;max-width:820px"><div class="heading"><div><h1 style="font-size:16px">Открытие кейса</h1><p id="caseHint">Выбери кейс выше</p></div><span class="price" id="casePrice">500 CR</span></div><div class="reel"><div class="pointer"></div><div class="track" id="track"></div></div><button class="primary full" id="open">ОТКРЫТЬ КЕЙС · 500 CR</button><p class="muted" id="caseStatus" style="font-size:12px;text-align:center">Анимация прокрутки покажет выпавший предмет</p><div id="drop" class="result hidden"><div class="tag">★ ВАШ ДРОП ★</div><div class="big" id="dropIcon">🔫</div><h2 id="dropName"></h2><div class="price" id="dropRarity"></div><p id="dropValue" class="muted"></p><button class="primary" id="closeDrop">ПРОДОЛЖИТЬ</button></div></div></section>
+<section id="page-roulette" class="hidden"><div class="heading"><div><h1>NEON ROULETTE</h1><p>Виртуальная рулетка · ставка 100 CR · выплата 2x</p></div></div><div class="box roulette"><div class="roulette-wheel" id="wheel">🔴 ⚫ 🔴 ⚫ 🟢</div><div class="choices"><button class="choice active" data-choice="red">🔴 RED</button><button class="choice" data-choice="black">⚫ BLACK</button></div><p class="muted" id="rouletteStatus">Выбери цвет и крути рулетку</p><button class="primary full" id="spin">КРУТИТЬ · 100 CR</button></div></section>
+<section id="page-upgrade" class="hidden"><div class="heading"><div><h1>SKIN UPGRADE</h1><p>Испытай удачу и попробуй улучшить предмет</p></div></div><div class="box"><p class="muted">Выбери предмет из инвентаря, затем более дорогую цель. При неудаче исходный предмет расходуется.</p><div class="inventory" id="upgradeSources"></div><h3>Цель апгрейда</h3><div class="inventory" id="upgradeTargets"></div><div class="upgrade-stage" id="upgradeStage"><div class="tag">UPGRADE ARENA</div><div class="upgrade-duel"><div class="upgrade-item"><div class="art" id="upgradeSourceIcon">🎒</div><b id="upgradeSourceName">ВАШ ПРЕДМЕТ</b></div><div class="upgrade-arrow">➜</div><div class="upgrade-item"><div class="art" id="upgradeTargetIcon">❔</div><b id="upgradeTargetName">ЦЕЛЬ</b></div></div><div class="upgrade-meter-wrap"><div class="upgrade-meter" id="upgradeMeter"><div class="upgrade-meter-fill" id="upgradeMeterFill" style="width:0%"></div><div class="upgrade-marker" id="upgradeMarker"></div></div><div class="upgrade-meter-labels"><span>0</span><span id="upgradeChanceLabel">Шанс успеха</span><span>100</span></div></div><div class="upgrade-roll" id="upgradeRoll">ВЫБЕРИ ПРЕДМЕТ И ЦЕЛЬ</div></div><div class="result"><div class="muted">ШАНС УСПЕХА</div><h1 id="chance">0%</h1><div id="upStreakInfo" class="muted" style="font-size:12px;margin:4px 0 8px"></div><p id="upgradeHint" class="muted">Выбери исходный предмет и цель</p><button class="primary" id="tryUpgrade" disabled>ПОПРОБОВАТЬ</button><p id="upgradeStatus" class="muted"></p></div></div></section>
+<section id="page-inventory" class="hidden"><div class="heading"><div><h1>МОЙ ИНВЕНТАРЬ</h1><p>Продавай ненужные скины и получай кредиты</p></div><button class="primary" id="sellAll" style="font-size:11px">ПРОДАТЬ ВСЁ · 70%</button></div><div class="muted" id="sellRateNote" style="font-size:11px;margin:-7px 0 12px">Цена продажи — 70% от виртуальной стоимости предмета.</div><div class="inventory" id="inventory"></div><p id="empty" class="muted">Инвентарь пока пуст — открой первый кейс!</p></section>
+<section id="page-market" class="hidden">
+  <div class="heading"><div><h1>🛒 ИГРОВОЙ МАРКЕТ</h1><p>Продавай скины другим игрокам за 100% стоимости</p></div><span class="market-badge" id="marketBadge">ПОДКЛЮЧЕНИЕ…</span></div>
+  <div class="box" style="margin-bottom:13px"><p class="muted" style="font-size:12px;margin:0">Два способа продать скин: <b>моментально системе</b> за <span id="marketQuickRate">70%</span> (кнопка «Продать» в инвентаре) или <b>на маркете за 100%</b> — тогда деньги придут, когда скин купит другой игрок, даже если ты в этот момент не в игре. Лот можно снять — предмет вернётся в инвентарь.</p></div>
+  <div class="market-tabs"><button class="choice active" data-market-tab="buy">🛍️ Купить</button><button class="choice" data-market-tab="mine">📋 Мои лоты</button></div>
+  <div class="market-bar"><input id="marketSearch" class="input" maxlength="40" placeholder="Поиск по названию"><button class="decoration-btn" id="marketRefresh">↻ ОБНОВИТЬ</button></div>
+  <p class="muted" id="marketStatus" role="status" aria-live="polite" style="font-size:12px"></p>
+  <div class="inventory" id="marketList"></div>
+  <p class="muted hidden" id="marketEmpty">Здесь пока пусто.</p>
+</section>
+<section id="page-quests" class="hidden"><div class="heading"><div><h1>🏆 ЕЖЕДНЕВНЫЕ МИССИИ</h1><p>Выполняй задания и забирай дополнительные кредиты</p></div><span class="tag">DAILY REWARDS</span></div><div class="stats"><div class="stat"><small>ВЫПОЛНЕНО</small><b id="questDone">0/3</b></div><div class="stat"><small>ЗАРАБОТАЕШЬ</small><b id="questRewards">1 500 CR</b></div><div class="stat"><small>СБРОС МИССИЙ</small><b>24 Ч</b></div></div><div id="questList" class="inventory"></div><p class="muted" style="font-size:11px;margin-top:12px">Миссии обновляются каждый день. Прогресс хранится на этом устройстве.</p></section>
+
+<section id="page-pickem" class="hidden">
+  <div class="heading">
+    <div><h1>🏆 PGL MAJOR SINGAPORE 2026 · PICK’EM</h1><p>Stage 2 · 28 ноября — 1 декабря · бесплатный прогноз для фанатов</p></div>
+    <span class="tag">NO BETS · JUST PICKS</span>
+  </div>
+  <div class="box" style="margin-bottom:13px">
+    <div class="pick-board">
+      <div class="pick-stat"><small class="muted">КОМАНД ДЛЯ ВЫХОДА</small><b id="pickAdvanceCount">0 / 7</b></div>
+      <div class="pick-stat"><small class="muted">ПРОГНОЗ 3–0</small><b id="pickPerfectStatus">Не выбран</b></div>
+      <div class="pick-stat"><small class="muted">ПРОГНОЗ 0–3</small><b id="pickElimStatus">Не выбран</b></div>
+    </div>
+    <p class="muted" style="font-size:12px;margin-bottom:0">Выбери 7 команд, которые пройдут Stage 2, а также отдельно спрогнозируй команду с результатом 3–0 и команду с результатом 0–3. Это только фанатская игра: без ставок, оплаты и денежных призов.</p>
+  </div>
+  <div class="box">
+    <div class="heading"><div><h2 style="font-size:17px;margin:0">1. Кто выйдет в Stage 3?</h2><p>Отметь ровно 7 команд</p></div><span class="tag">7 PICKS</span></div>
+    <div id="pickAdvanceTeams" class="pick-grid"></div>
+    <div style="height:1px;background:var(--line);margin:18px 0"></div>
+    <div class="pick-grid">
+      <div><label class="muted" for="pickThreeZero">2. Кто закончит этап 3–0?</label><select id="pickThreeZero" class="pick-select"><option value="">Выбери команду</option></select></div>
+      <div><label class="muted" for="pickZeroThree">3. Кто закончит этап 0–3?</label><select id="pickZeroThree" class="pick-select"><option value="">Выбери команду</option></select></div>
+    </div>
+    <p id="pickValidation" class="muted" style="font-size:12px">Сделай прогноз и сохрани его.</p>
+    <div class="pick-grid">
+      <button class="primary" id="savePickem">СОХРАНИТЬ ПРОГНОЗ</button>
+      <button class="decoration-btn" id="resetPickem">СБРОСИТЬ ВЫБОР</button>
+    </div>
+  </div>
+  <div class="box" style="margin-top:13px">
+    <div class="heading"><div><h2 style="font-size:17px;margin:0">Таблица Pick’Em</h2><p>Локальный результат на этом устройстве</p></div><span class="tag">YOUR PROFILE</span></div>
+    <table class="pick-table"><thead><tr><th>ИГРОК</th><th>ПРОГНОЗ</th><th>ОЧКИ</th></tr></thead><tbody id="pickLeaderboard"></tbody></table>
+    <p class="muted" id="pickLeaderboardNote" style="font-size:11px;margin-bottom:0">После завершения Stage 2 можно будет сверить прогнозы с итогами и начислить очки. Глобального онлайн-рейтинга в автономном HTML-файле нет.</p>
+  </div>
+  <p class="muted" style="font-size:11px;margin-top:12px">Команды Stage 2: 8 участников, прошедших Stage 1, и 8 команд с прямым приглашением. Состав списка зафиксирован для этого этапа Major.</p>
+</section>
+<section id="page-bets" class="hidden">
+  <div class="heading"><div><h1>🎰 ТУРНИРЫ · СТАВКИ</h1><p>Выбери турнир, ставь на матчи раунд за раундом и смотри, кто сколько заработал</p></div><span class="tag">VIRTUAL CR</span></div>
+  <div class="market-tabs" id="btTabs"></div>
+  <div id="btList" class="cases"></div>
+  <div id="btGame" class="hidden"></div>
+  <p class="muted" style="font-size:11px;margin-top:12px">Команды реальные, но рейтинги и составы условные, а матчи — случайная симуляция (BO3). Кредиты виртуальные и не имеют денежной стоимости.</p>
+</section>
+
+<section id="page-premium" class="hidden">
+<div class="heading"><div><h1>💎 SKINZONE PREMIUM</h1><p>Больше бонусов, больше возможностей, больше стиля</p></div><span class="tag">EXCLUSIVE</span></div>
+<div class="box" style="max-width:760px;background:linear-gradient(145deg,#302044,#171321);border-color:#b78a42">
+  <div style="text-align:center;padding:12px">
+    <div style="font-size:64px">💎</div>
+    <h2 style="margin:8px 0">SKINZONE PREMIUM</h2>
+    <div class="price" style="font-size:25px">100 000 CR</div>
+    <p class="muted">Однократная покупка · навсегда</p>
+  </div>
+  <div class="inventory" style="grid-template-columns:repeat(2,minmax(0,1fr));margin:16px 0">
+    <div class="skin"><div class="art">⭐</div><strong>PREMIUM-статус</strong><p class="muted">Эксклюзивная отметка в профиле</p></div>
+    <div class="skin"><div class="art">⚡</div><strong>Больше опыта</strong><p class="muted">+50% XP за открытие кейсов</p></div>
+    <div class="skin"><div class="art">💰</div><strong>Выгодная продажа</strong><p class="muted">85% стоимости скина вместо 70%</p></div>
+    <div class="skin"><div class="art">🎁</div><strong>Premium-бонус</strong><p class="muted">+5 000 CR вместо обычных +1 000 CR</p></div>
+  </div>
+  <button class="primary full" id="buyPremium">КУПИТЬ PREMIUM · 100 000 CR</button>
+  <p id="premiumStatus" class="muted" role="status" aria-live="polite" style="text-align:center;margin-bottom:0">Premium ещё не активирован</p>
+</div>
+</section>
+<section id="page-chat" class="hidden"><div class="heading"><div><h1>PLAYER CHAT</h1><p>Общий чат всех игроков · личные сообщения · фото и эмодзи</p></div><span class="market-badge off" id="chatState">ВОЙДИ В АККАУНТ</span></div>
+<div class="voice-bar"><button class="primary" id="voiceJoinBtn" type="button">🎙️ Голосовая комната</button><span class="muted" style="font-size:12px">Общий голос для всех игроков (до 6 человек). Личный звонок: открой ЛС с игроком и нажми «📞 Позвонить».</span></div><div class="chat-wrap"><aside class="chat-side"><input id="chatSearch" class="input" placeholder="🔎 Найти игрока" maxlength="20" autocomplete="off"><div id="chatList"></div></aside>
+<div class="chat-main"><div class="chat-head" id="chatHead"></div><div class="chat-log" id="chatLog"></div>
+<div class="chat-compose"><div class="emoji-pop hidden" id="emojiPop"></div><div class="chat-prev hidden" id="chatPrev"></div>
+<div class="chat-row"><button class="chat-icon" id="chatEmoji" type="button" title="Эмодзи">¯\_(ツ)_/¯</button><label class="chat-icon" title="Отправить фото">📷<input type="file" id="chatFile" accept="image/*"></label><input id="chatInput" class="input" maxlength="500" placeholder="Напиши сообщение…" autocomplete="off"><button class="primary" id="chatSend" type="button">➤</button></div>
+<div class="muted" id="chatNote" style="font-size:11px;min-height:14px;margin-top:6px"></div></div></div></div></section>
+<section id="page-owner" class="hidden"><div class="heading"><div><h1>👑 OWNER PANEL</h1><p>Видна только тебе · все действия проверяются сервером</p></div><span class="tag">OWNER</span></div>
+<div class="box" id="ownLocked">Нет доступа.</div>
+<div id="ownBody" class="hidden"><div class="own-grid">
+<div class="box own-card"><div class="tag">👑 СЕБЕ</div><h3>Накрутка себе</h3><p class="muted" id="ownMe" style="font-size:12px"></p>
+<div class="own-quick"><button class="decoration-btn" data-self="credits:100000" type="button">+100K CR</button><button class="decoration-btn" data-self="credits:1000000" type="button">+1M CR</button><button class="decoration-btn" data-self="credits:1000000000" type="button">+1B CR</button><button class="decoration-btn" data-self="xp:5000" type="button">+10 уровней</button><button class="decoration-btn" data-self="opened:100" type="button">+100 кейсов</button><button class="decoration-btn" data-self="prem:1" type="button">💎 Premium вкл/выкл</button><button class="decoration-btn" data-self="max:1" type="button">🚀 MAX (ур. 100)</button></div>
+<div class="own-lbl">ДОБАВИТЬ (МОЖНО С МИНУСОМ)</div><div class="own-row"><input class="input" id="ownSelfCr" inputmode="numeric" placeholder="CR"><input class="input" id="ownSelfXp" inputmode="numeric" placeholder="XP"><input class="input" id="ownSelfOpened" inputmode="numeric" placeholder="Кейсы"></div><button class="primary full" id="ownSelfAdd" type="button">ДОБАВИТЬ СЕБЕ</button>
+<div class="own-lbl">ТОЧНЫЙ БАЛАНС</div><div class="own-row"><input class="input" id="ownSelfBal" inputmode="numeric" placeholder="Например 50000000"><button class="decoration-btn" id="ownSelfSet" type="button">УСТАНОВИТЬ</button></div>
+<div class="own-lbl">ЛЮБОЙ СКИН (ВКЛЮЧАЯ СЕКРЕТНЫЕ)</div><div class="own-row"><select id="ownSelfSkin"></select><input class="input" id="ownSelfSkinN" inputmode="numeric" placeholder="шт." style="flex:0 1 70px"><button class="decoration-btn" id="ownSelfGive" type="button">ВЫДАТЬ</button></div>
+<p class="muted" id="ownSelfMsg" style="font-size:12px;min-height:16px"></p></div>
+<div class="box own-card"><div class="tag">🎯 ИГРОКИ</div><h3>Накрутка другим</h3>
+<div class="own-row"><input class="input" id="ownSearch" maxlength="20" placeholder="🔎 Ник игрока" autocomplete="off"><button class="primary" id="ownSearchBtn" type="button">НАЙТИ</button><button class="decoration-btn" id="ownAll" type="button">🌍 ВСЕМ</button></div>
+<div id="ownResults"></div><div class="own-target" id="ownTargetBox"></div>
+<div class="own-lbl">ДОБАВИТЬ (С МИНУСОМ — ЗАБРАТЬ)</div><div class="own-row"><input class="input" id="ownCr" inputmode="numeric" placeholder="CR"><input class="input" id="ownXp" inputmode="numeric" placeholder="XP"><input class="input" id="ownOpened" inputmode="numeric" placeholder="Кейсы"></div>
+<div class="own-row"><input class="input" id="ownSetBal" inputmode="numeric" placeholder="Точный баланс (необязательно)"><select id="ownPrem"><option value="">Premium: не менять</option><option value="1">💎 Выдать Premium</option><option value="0">Забрать Premium</option></select></div>
+<div class="own-row"><select id="ownSkin"></select><input class="input" id="ownSkinN" inputmode="numeric" placeholder="шт." style="flex:0 1 70px"></div>
+<input class="input" id="ownNote" maxlength="200" placeholder="Сообщение игроку (необязательно)">
+<button class="primary full" id="ownGive" type="button">👑 ВЫДАТЬ</button>
+<div class="own-quick"><button class="decoration-btn own-danger" id="ownWipe" type="button">🧹 Обнулить прогресс</button><button class="decoration-btn own-danger" id="ownLbDel" type="button">🗑 Убрать из лидеров</button></div>
+<p class="muted" id="ownMsg" style="font-size:12px;min-height:16px"></p></div>
+<div class="box own-card"><div class="tag">🔨 ЧАТ</div><h3>Модерация</h3><p class="muted" style="font-size:12px;margin-top:0">Бан для выбранного игрока. Ещё можно нажать 🔨 у сообщения в чате.</p>
+<div class="own-row"><select id="ownBanDur"><option value="10">10 минут</option><option value="60" selected>1 час</option><option value="1440">1 день</option><option value="10080">7 дней</option><option value="">Навсегда</option></select><input class="input" id="ownBanReason" maxlength="200" placeholder="Причина"></div>
+<div class="own-row"><button class="primary" id="ownBan" type="button">🔨 ЗАБАНИТЬ</button><button class="decoration-btn" id="ownUnban" type="button">✅ РАЗБАНИТЬ</button></div>
+<div class="own-lbl">ОБЪЯВЛЕНИЕ В ОБЩИЙ ЧАТ</div><div class="own-row"><input class="input" id="ownAnn" maxlength="480" placeholder="Текст объявления"><button class="decoration-btn" id="ownAnnBtn" type="button">📢 ОТПРАВИТЬ</button></div>
+<button class="decoration-btn own-danger" id="ownClear" type="button" style="margin:8px 0 0">🧹 Очистить общий чат</button>
+<p class="muted" id="ownModMsg" style="font-size:12px;min-height:16px"></p>
+<div class="own-lbl">АКТИВНЫЕ БАНЫ</div><div id="ownBans"></div></div>
+</div></div></section>
+<section id="page-leaders" class="hidden"><div class="heading"><div><h1>LEADERBOARD</h1><p>Топ-50 игроков SKINZONE · виртуальные кредиты и предметы</p></div><button class="account-btn" id="lbRefresh" type="button">⟳ ОБНОВИТЬ</button></div>
+<div class="market-tabs" id="lbTabs"></div><div class="lb-me" id="lbMe"></div><div class="lb-list" id="lbList"></div><p class="muted" id="lbNote" style="font-size:11px;margin-top:10px"></p></section>
+<section id="page-friends" class="hidden"><div class="heading"><div><h1>👥 ДРУЗЬЯ</h1><p>Находи игроков, смотри профили и добавляй в друзья</p></div></div><div class="market-bar"><input id="frSearch" class="input" maxlength="20" placeholder="🔎 Ник игрока" autocomplete="off"><button class="primary" id="frSearchBtn" type="button">НАЙТИ</button></div><p class="muted" id="frMsg" style="font-size:12px;min-height:16px"></p><div id="frResults"></div><div id="frBody"></div></section>
+<section id="page-clans" class="hidden"><div class="heading"><div><h1>🛡️ КЛАНЫ</h1><p>Создай клан или вступи в существующий</p></div></div><p class="muted" id="clMsg" style="font-size:12px;min-height:16px"></p><div id="clBody"></div></section>
+<section id="page-profile" class="hidden"><div class="heading"><div><h1>PLAYER PROFILE</h1><p>Твоя статистика в SKINZONE</p></div></div><div class="box profile"><div><div class="avatar" id="avatarPreview">👤</div><label class="avatar-upload">📷 ЗАГРУЗИТЬ АВАТАР<input id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label><button class="avatar-upload" id="removeAvatar" type="button">УБРАТЬ</button></div><div><h2 id="nickname">NEON PLAYER</h2><div class="tag">SKINZONE MEMBER</div><p class="muted" id="profileStats">Уровень 1 · 0 XP</p></div></div><div class="box" style="margin-top:13px"><h3>✨ УКРАШЕНИЯ ПРОФИЛЯ</h3><p class="muted">Выбери рамку для своего аватара. Новые обычные украшения бесплатны, а переливающийся Инь-ян открывается с SKINZONE PREMIUM.</p><div class="profile-decorations"><button class="decoration-btn" data-decoration="none">Без рамки</button><button class="decoration-btn" data-decoration="decor-neon">💗 Неон</button><button class="decoration-btn" data-decoration="decor-gold">👑 Золото</button><button class="decoration-btn" data-decoration="decor-aura">🌌 Аура</button><button class="decoration-btn" data-decoration="decor-ice">🧊 Лёд · бесплатно</button><button class="decoration-btn" data-decoration="decor-ember">🔥 Искры · бесплатно</button><button class="decoration-btn" data-decoration="decor-mint">🌿 Мята · бесплатно</button><button class="decoration-btn" data-decoration="decor-yinyang">☯ Инь-ян · PREMIUM</button><button class="decoration-btn" data-decoration="decor-pickem" id="pickemDecorationBtn" style="display:none">🏆 Трофей · Pick’Em</button></div><p class="muted" id="decorationStatus" style="font-size:11px">Украшение применяется сразу.</p></div><div class="box" style="margin-top:13px"><label class="muted">ИМЯ ИГРОКА</label><input id="nickInput" class="input" maxlength="20" placeholder="Введи никнейм"><button class="primary" id="saveNick">СОХРАНИТЬ НИК</button></div><div class="box" style="margin-top:13px"><h3>🎟️ ПРОМОКОДЫ</h3><p class="muted">Введи код и получи виртуальные кредиты. Каждый код можно использовать один раз на этом устройстве.</p><input id="promoInput" class="input" maxlength="40" placeholder="Введи промокод"><button class="primary" id="activatePromo">АКТИВИРОВАТЬ</button><p id="promoStatus" class="muted" role="status" aria-live="polite"></p><p class="muted" style="font-size:11px">Доступные коды: NEONSTART · SKINZONE2026 · MARKET500 · PURPLE2026</p></div><div class="box" style="margin-top:13px"><h3>Ежедневный бонус</h3><p class="muted">Одноразовый бонус для тестирования симулятора.</p><button class="primary" id="bonus">ЗАБРАТЬ БОНУС</button></div></section>
+</main></div><div class="footer">SKINZONE · FAN-MADE CS2 SIMULATOR · ВИРТУАЛЬНЫЕ КРЕДИТЫ И ПРЕДМЕТЫ</div></div>
+
+<div class="pl-modal hidden" id="plModal"><div class="pl-card"></div></div><div class="voice-dock hidden" id="voiceDock"></div><div class="voice-toast hidden" id="voiceToast" role="status"></div><div class="call-banner hidden" id="callBanner"></div><div id="voiceAudio" style="display:none"></div>
+<script>
+/* SKINZONE: страховка. Написано на старом JavaScript (ES5), чтобы работать в любом браузере.
+   Если основной скрипт не запустился, игрок увидит причину и сможет закрыть окно входа. */
+(function(){
+  var shown=false;
+  function say(t){var el=document.getElementById('authError');if(el){el.style.color='#ff8798';el.textContent=t}}
+  window.addEventListener('error',function(e){
+    if(window.SKINZONE_READY||shown)return;shown=true;
+    say('Ошибка запуска игры: '+(e&&e.message?e.message:'неизвестная')+'. Обнови браузер или открой сайт в Chrome / Safari.');
+  });
+  document.addEventListener('DOMContentLoaded',function(){
+    var g=document.getElementById('playGuest');
+    if(g)g.addEventListener('click',function(){if(!window.SKINZONE_READY){var o=document.getElementById('authOverlay');if(o)o.style.display='none'}});
+    setTimeout(function(){if(!window.SKINZONE_READY&&!shown)say('Игра не запустилась: браузер устарел или блокирует скрипты. Обнови браузер или открой сайт в Chrome / Safari.')},4000);
+  });
+})();
+</script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+var isOwner=false,ownerSet=new Set(),myBan=null;
+// Укажи URL проекта и публичный anon key из Supabase Dashboard -> Project Settings -> API.
+const SUPABASE_URL='https://kcebhxbozjthnorgscvf.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_qwYYd71Sbj5nIP36qPxr1g_XwF1iEBg';
+const cloudConfigured=SUPABASE_URL.startsWith('https://')&&SUPABASE_ANON_KEY&&SUPABASE_ANON_KEY!=='YOUR_SUPABASE_ANON_KEY';
+let cloud=null,guestMode=false;
+// Библиотеку Supabase грузим сами, с запасными CDN: у части провайдеров и блокировщиков рекламы
+// cdn.jsdelivr.net не открывается — раньше из-за этого кнопки входа просто не работали.
+const SUPABASE_LIB_URLS=[
+  './supabase.js', // свой файл рядом с index.html (самый надёжный вариант, не зависит от CDN)
+  'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js',
+  'https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.js',
+  'https://gcore.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js',
+  'https://fastly.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js'
+];
+let libPromise=null;
+// Запускаем CDN «лесенкой» каждые 2.5 с; кто первым загрузится — тот и используется.
+function loadSupabaseLib(){
+  if(window.supabase&&window.supabase.createClient)return Promise.resolve(true);
+  if(libPromise)return libPromise;
+  libPromise=new Promise(done=>{
+    let finished=false,failed=0,next=0;const timers=[];const N=SUPABASE_LIB_URLS.length;
+    const end=ok=>{if(finished)return;finished=true;timers.forEach(clearTimeout);if(!ok)libPromise=null;done(ok)};
+    const fail=u=>{console.warn('SKINZONE: не загрузилось',u);if(++failed===N)end(false);else startNext()};
+    function startNext(){
+      if(finished||next>=N)return;
+      const u=SUPABASE_LIB_URLS[next++];
+      const el=document.createElement('script');el.src=u;el.async=true;
+      el.onload=()=>{if(window.supabase&&window.supabase.createClient)end(true);else fail(u)};
+      el.onerror=()=>fail(u);
+      document.head.appendChild(el);
+      timers.push(setTimeout(startNext,1500)); // медленный CDN? параллельно пробуем следующий
+    }
+    startNext();
+    timers.push(setTimeout(()=>end(false),18000));
+  });
+  return libPromise;
+}
+async function ensureCloud(){
+  if(cloud)return true;
+  if(!cloudConfigured){authMessage('Supabase не настроен: заполни SUPABASE_URL и SUPABASE_ANON_KEY.');return false}
+  authMessage('Подключаемся к серверу…',false);
+  if(!await loadSupabaseLib()){authMessage('Не удалось загрузить модуль входа: интернет нестабилен или CDN заблокирован провайдером / блокировщиком рекламы. Нажми «Войти» ещё раз, попробуй другую сеть или VPN — или играй без аккаунта.');return false}
+  try{cloud=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY)}catch(e){cloud=null;authMessage('Браузер не дал запустить вход ('+((e&&e.message)||e)+'). Открой сайт в обычном Chrome/Safari или играй без аккаунта.');return false}
+  cloud.auth.onAuthStateChange((_event,session)=>{if(!session&&currentUser){stopMarket();currentUser=null;$('accountEmail').textContent='Не авторизован';$('accountButton').textContent='ВОЙТИ'}});
+  authMessage('');
+  return true;
+}
+// Сетевой запрос, который не может «висеть» вечно.
+function withTimeout(promise,ms=15000){return Promise.race([promise,new Promise((_,fail)=>setTimeout(()=>fail(new Error('NETWORK_TIMEOUT')),ms))])}
+async function probeServer(){
+  try{const c=new AbortController(),t=setTimeout(()=>c.abort(),7000);
+    const r=await fetch(SUPABASE_URL+'/auth/v1/health',{headers:{apikey:SUPABASE_ANON_KEY},signal:c.signal});clearTimeout(t);
+    return r.status<500?'ok':'down'}catch(e){return 'unreachable'}
+}
+function probeText(r){return r==='ok'?' Диагностика: сервер отвечает, проблема в медленном соединении — попробуй ещё раз.':' Диагностика: сервер Supabase с этого устройства недоступен (проект на паузе или заблокирован провайдером).'}
+function netError(e){const m=String((e&&e.message)||e||'');if(/NETWORK_TIMEOUT|Failed to fetch|NetworkError|Load failed/i.test(m))return 'Сервер не отвечает. Возможно, твой провайдер блокирует Supabase: попробуй другую сеть (мобильный интернет / Wi-Fi) или VPN — или играй без аккаунта.';if(/Invalid login credentials/i.test(m))return 'Неверная почта или пароль.';if(/Email not confirmed/i.test(m))return 'Почта не подтверждена: открой ссылку из письма.';if(/already registered/i.test(m))return 'Такой аккаунт уже есть — нажми «Уже есть аккаунт».';return m||'Ошибка подключения.'}
+function playAsGuest(){guestMode=true;hideAuth();$('accountEmail').textContent='Гостевой режим';$('accountButton').textContent='ВОЙТИ';$('caseStatus').textContent='Гостевой режим: прогресс хранится только в этом браузере, маркет недоступен.';update()}
+let authMode='login',currentUser=null,saveTimer=null,loadingCloud=false;
+function authMessage(message,isError=true){$('authError').textContent=message||'';$('authError').style.color=isError?'#ff8798':'#8de6b2'}
+function showAuth(){ $('authOverlay').style.display='grid'; }
+function hideAuth(){ $('authOverlay').style.display='none'; }
+function setAuthMode(mode){authMode=mode;$('authTitle').textContent=mode==='signup'?'Создание аккаунта':'Вход в аккаунт';$('authDescription').textContent=mode==='signup'?'Создай аккаунт SKINZONE. После подтверждения почты твой игровой профиль будет храниться в облаке.':'Войди, чтобы загрузить свой баланс, инвентарь и прогресс с сервера.';$('authSubmit').textContent=mode==='signup'?'ЗАРЕГИСТРИРОВАТЬСЯ':'ВОЙТИ';$('authPassword').autocomplete=mode==='signup'?'new-password':'current-password';authMessage('')}
+let betStats={correct:0,total:0},upStreak=0;
+function snapshot(){return {version:1,betStats,upStreak,balance,opened,xp,items,bonus,nick,adminPromo,premium,decoration,avatarData,redeemedPromos,questState,pickState,pickemRewardClaimed,choice,selected};}
+function applySnapshot(d){if(!d||typeof d!=='object')return;loadingCloud=true;balance=Number.isFinite(d.balance)?d.balance:5000;opened=Number.isFinite(d.opened)?d.opened:0;xp=Number.isFinite(d.xp)?d.xp:0;items=Array.isArray(d.items)?d.items:[];bonus=!!d.bonus;nick=typeof d.nick==='string'?d.nick:'NEON PLAYER';adminPromo=!!d.adminPromo;premium=!!d.premium;decoration=typeof d.decoration==='string'?d.decoration:'none';avatarData=typeof d.avatarData==='string'?d.avatarData:'';redeemedPromos=Array.isArray(d.redeemedPromos)?d.redeemedPromos:[];if(d.questState&&typeof d.questState==='object')questState=d.questState;if(d.pickState&&typeof d.pickState==='object')pickState=d.pickState;pickemRewardClaimed=!!d.pickemRewardClaimed;upStreak=Math.max(0,d.upStreak|0);if(d.betStats&&Number.isFinite(d.betStats.total))betStats={correct:Math.max(0,d.betStats.correct|0),total:Math.max(0,d.betStats.total|0)};choice=d.choice==='black'?'black':'red';selected=Number.isInteger(d.selected)&&cases[d.selected]?d.selected:0;if(decoration==='decor-yinyang'&&!premium)decoration='none';if(decoration==='decor-pickem'&&!pickemRewardClaimed)decoration='none';$('nickInput').value=nick;renderPickem();update();loadingCloud=false;}
+async function loadCloudState(user){const {data,error}=await cloud.from('player_saves').select('game_data').eq('user_id',user.id).maybeSingle();if(error)throw error;if(data&&data.game_data){applySnapshot(data.game_data)}else{ // Первый вход: переносим текущий локальный прогресс в облако.
+ await persistNow();}startMarket();}
+async function persistNow(){if(!cloud||!currentUser||loadingCloud)return;const payload={user_id:currentUser.id,game_data:snapshot(),updated_at:new Date().toISOString()};const {error}=await cloud.from('player_saves').upsert(payload,{onConflict:'user_id'});if(error)console.error('SKINZONE cloud save:',error);lbPush()}
+function scheduleSave(){if(!cloud||!currentUser||loadingCloud)return;clearTimeout(saveTimer);saveTimer=setTimeout(()=>persistNow(),450)}
+async function authenticate(){const email=$('authEmail').value.trim(),password=$('authPassword').value;if(!email||!password){authMessage('Введи почту и пароль.');return}if(authMode==='signup'&&password.length<8){authMessage('Пароль должен содержать минимум 8 символов.');return}$('authSubmit').disabled=true;const submitText=$('authSubmit').textContent;$('authSubmit').textContent='ПОДКЛЮЧЕНИЕ…';try{if(!await ensureCloud())return;authMessage('Подключаемся...',false);const result=await withTimeout(authMode==='signup'?cloud.auth.signUp({email,password}):cloud.auth.signInWithPassword({email,password}));if(result.error)throw result.error;if(authMode==='signup'&&!result.data.session){authMessage('Аккаунт создан. Подтверди почту по ссылке из письма, затем войди.',false);return}currentUser=result.data.user;if(currentUser){guestMode=false;await withTimeout(loadCloudState(currentUser));$('accountEmail').textContent=currentUser.email||'Аккаунт';$('accountButton').textContent='ВЫЙТИ';hideAuth();}}catch(e){const msg=netError(e);authMessage(msg);if(/Сервер не отвечает/.test(msg)){const r=await probeServer();authMessage(msg+probeText(r))}}finally{$('authSubmit').disabled=false;$('authSubmit').textContent=submitText}}
+async function signOut(){if(!cloud)return;await persistNow();stopMarket();await cloud.auth.signOut();currentUser=null;$('accountEmail').textContent='Не авторизован';$('accountButton').textContent='ВОЙТИ';showAuth();setAuthMode('login')}
+$('authSubmit').onclick=authenticate;$('showSignup').onclick=()=>setAuthMode('signup');$('showLogin').onclick=()=>setAuthMode('login');$('accountButton').onclick=()=>currentUser?signOut():(setAuthMode('login'),showAuth());$('playGuest').onclick=playAsGuest;[$('authEmail'),$('authPassword')].forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')authenticate()}));
+let balance=5000,opened=0,xp=0,items=[],selected=0,bonus=false,choice='red',source=null,target=null,busy=false,nick='NEON PLAYER',adminPromo=false,premium=(()=>{try{return localStorage.getItem('skinzone_premium')==='yes'}catch(e){return false}})(),decoration=(()=>{try{return localStorage.getItem('skinzone_decoration')||'none'}catch(e){return 'none'}})(),avatarData=(()=>{try{return localStorage.getItem('skinzone_avatar')||''}catch(e){return ''}})();
+if(decoration==='decor-yinyang'&&!premium)decoration='none';
+let redeemedPromos=(()=>{try{return JSON.parse(localStorage.getItem('skinzone_redeemed_promos')||'[]')}catch(e){return []}})();
+const questDay=()=>new Date().toLocaleDateString('en-CA');
+const loadQuestState=()=>{try{const x=JSON.parse(localStorage.getItem('skinzone_quests')||'null');return x&&x.day===questDay()?x:{day:questDay(),progress:{open:0,sell:0,spin:0},claimed:[]}}catch(e){return {day:questDay(),progress:{open:0,sell:0,spin:0},claimed:[]}}};
+let questState=loadQuestState();
+const questDefs=[
+  {id:'open',title:'Охотник за дропом',desc:'Открой 2 любых кейса',goal:2,reward:700,icon:'📦'},
+  {id:'sell',title:'Маленький бизнес',desc:'Продай 1 скин из инвентаря',goal:1,reward:500,icon:'💸'},
+  {id:'spin',title:'Испытай удачу',desc:'Сделай 3 вращения рулетки',goal:3,reward:300,icon:'🎯'}
+];
+function saveQuestState(){try{localStorage.setItem('skinzone_quests',JSON.stringify(questState))}catch(e){}}
+function progressQuest(id){if(!questState.progress[id]&&questState.progress[id]!==0)return;questState.progress[id]++;saveQuestState();renderQuests()}
+function renderQuests(){
+  const host=$('questList');if(!host)return;
+  host.innerHTML=questDefs.map(q=>{const n=Math.min(q.goal,questState.progress[q.id]||0),done=n>=q.goal,claimed=questState.claimed.includes(q.id),pct=Math.round(n/q.goal*100);
+    return `<div class="skin"><div class="art">${q.icon}</div><strong>${q.title}</strong><p class="muted" style="font-size:11px">${q.desc}</p><div style="height:7px;background:#0d0a12;border-radius:8px;overflow:hidden;margin:12px 0"><div style="height:100%;width:${pct}%;background:linear-gradient(90deg,#922bd2,#e13ab2);border-radius:8px"></div></div><div class="muted" style="font-size:11px">${n}/${q.goal} · Награда: <b class="price">${fmt(q.reward)} CR</b></div><button class="primary full" data-claim="${q.id}" ${!done||claimed?'disabled':''} style="margin-top:10px">${claimed?'ПОЛУЧЕНО ✓':done?'ЗАБРАТЬ НАГРАДУ':'В ПРОЦЕССЕ'}</button></div>`;
+  }).join('');
+  const done=questDefs.filter(q=>questState.claimed.includes(q.id)).length;
+  $('questDone').textContent=done+'/3';
+  $('questRewards').textContent=fmt(questDefs.filter(q=>!questState.claimed.includes(q.id)).reduce((a,q)=>a+q.reward,0))+' CR';
+  host.querySelectorAll('[data-claim]').forEach(b=>b.onclick=()=>{const q=questDefs.find(x=>x.id===b.dataset.claim);if(!q||questState.claimed.includes(q.id)||(questState.progress[q.id]||0)<q.goal)return;questState.claimed.push(q.id);balance+=q.reward;xp+=20;saveQuestState();update();$('caseStatus').textContent='Миссия выполнена: +'+fmt(q.reward)+' CR';});
+}
+
+const cases=[
+{name:'NEON STRIKE',icon:'🌌',price:500,ids:[0,1,2,3,4,5]},
+{name:'INFERNO',icon:'🔥',price:1200,ids:[6,7,8,3,4,5]},
+{name:'FROST',icon:'❄️',price:2500,ids:[9,10,11,2,3,5]},
+{name:'KNIFE HUNTER',icon:'🔪',price:4000,ids:[12,13,14,0,1,2]},
+{name:'PREMIUM VAULT',icon:'💎',price:7500,ids:[8,9,10,11,12,13],premiumOnly:true,weights:[20,20,18,16,14,12]},
+{name:'CYBER CITY',icon:'🌃',price:1800,ids:[16,17,18,19,2,3],weights:[5,8,12,20,25,30]},
+{name:'DESERT OPS',icon:'🏜️',price:3200,ids:[17,20,21,6,7,5],weights:[5,8,12,20,25,30]},
+{name:'GALAXY',icon:'🪐',price:5500,ids:[18,19,20,21,9,10],weights:[8,10,14,18,22,28]},
+{name:'VOID',icon:'🕳️',price:7000,ids:[21,22,23,12,13,14],weights:[10,12,14,18,22,24]},
+{name:'CYBER LEGENDS',icon:'👑',price:9000,ids:[22,23,8,9,12,14],weights:[15,15,16,17,18,19],unlockAt:10}
+];
+const skins=[
+['AK-47 | Neon Rider','Covert',1800,'🔫'],['AWP | Asiimov','Covert',2500,'🎯'],['M4A1-S | Decimator','Classified',900,'🔫'],['USP-S | Cortex','Restricted',450,'🔫'],['Glock-18 | Vogue','Restricted',350,'🔫'],['P250 | Cyber Shell','Mil-Spec',120,'🔫'],['AWP | Wildfire','Covert',3200,'🔥'],['AK-47 | Bloodsport','Covert',2800,'🔴'],['Karambit | Doppler','Covert',9500,'🔪'],['Butterfly Knife | Fade','Covert',12500,'🗡️'],['Sport Gloves | Vice','Covert',7000,'🧤'],['Specialist Gloves | Fade','Covert',6200,'🧤'],['M9 Bayonet | Crimson Web','Covert',8500,'🔪'],['StatTrak™ AK-47 | Neon Rider','Covert',2600,'✨'],['StatTrak™ AWP | Asiimov','Covert',3500,'✨'],['Пиво От Димона','СЕКРЕТНОЕ',67000000000,'🍺'],
+['M4A4 | Cyber Pulse','Covert',4200,'⚡'],['Desert Eagle | Sandstorm','Classified',1600,'🏜️'],['AK-47 | Starforge','Covert',6800,'🌠'],['AWP | Nebula','Covert',7400,'🌌'],['USP-S | Mirage','Restricted',780,'🪞'],['FAMAS | Afterglow','Classified',2100,'🌅'],['Butterfly Knife | Blackout','Covert',14500,'🦋'],['Karambit | Singularity','Covert',18500,'🌑']
+];
+const weights=[4,5,11,20,25,35],fmt=n=>Math.floor(n).toLocaleString('en-US'),col=r=>r==='Covert'?'#ff648b':r==='Classified'?'#d276ff':r==='Restricted'?'#bb8bff':'#6db9ff';
+function update(){if(!Number.isFinite(balance))balance=5000;$('avatarPreview').classList.remove('decor-neon','decor-gold','decor-aura','decor-ice','decor-ember','decor-mint','decor-yinyang','decor-pickem');if(decoration==='decor-yinyang'&&!premium)decoration='none';if(decoration==='decor-pickem'&&!pickemRewardClaimed)decoration='none';if(decoration!=='none')$('avatarPreview').classList.add(decoration);const trophyBtn=$('pickemDecorationBtn');if(trophyBtn)trophyBtn.style.display=pickemRewardClaimed?'inline-flex':'none';document.querySelectorAll('[data-decoration]').forEach(b=>b.classList.toggle('active',b.dataset.decoration===decoration));if(avatarData){$('avatarPreview').innerHTML='';const img=document.createElement('img');img.src=avatarData;img.alt='Аватар игрока';$('avatarPreview').appendChild(img)}else $('avatarPreview').textContent='👤';$('balance').textContent=fmt(balance)+' CR';$('opened').textContent=opened;$('count').textContent=items.length;const lp=$('legendProgress'),lb=$('legendBar');if(lp)lp.textContent=Math.min(opened,10)+' / 10';if(lb)lb.style.width=Math.min(100,opened*10)+'%';$('level').textContent=Math.floor(xp/500)+1;$('nickname').textContent=nick;$('profileStats').textContent='Уровень '+(Math.floor(xp/500)+1)+' · '+xp+' XP';document.querySelector('.profile .tag').textContent=isOwner?'👑 SKINZONE OWNER':premium?'💎 SKINZONE PREMIUM':adminPromo?'★ SKINZONE ADMIN':'SKINZONE MEMBER';$('premiumStatus').textContent=premium?'💎 PREMIUM АКТИВЕН — все преимущества доступны!':'Premium ещё не активирован';$('sellAll').textContent='ПРОДАТЬ ВСЁ · '+(premium?'85%':'70%');$('sellRateNote').textContent='Цена продажи — '+(premium?'85%':'70%')+' от виртуальной стоимости предмета.';$('buyPremium').textContent=premium?'PREMIUM УЖЕ АКТИВЕН ✓':'КУПИТЬ PREMIUM · 100 000 CR';$('buyPremium').disabled=premium;renderCases();renderInventory();renderUpgrade();renderQuests();renderMarket();scheduleSave();}
+function renderCases(){
+  $('cases').innerHTML=cases.map((c,i)=>({c,i})).filter(x=>!x.c.premiumOnly||premium).map(({c,i})=>{
+    const locked=c.unlockAt&&opened<c.unlockAt;
+    const desc=locked?`Откроется после ${c.unlockAt} открытий · осталось ${c.unlockAt-opened}`:c.premiumOnly?'Premium-кейс · особая коллекция':'Новая коллекция с уникальными дропами';
+    return `<button class="case ${i===selected?'selected':''}" data-case="${i}" ${locked?'disabled':''} style="${locked?'opacity:.55;filter:saturate(.55)':''}"><div class="case-art">${locked?'🔒':c.icon}</div><h3>${c.name}</h3><p>${desc}</p><div class="price">${locked?'ЗАБЛОКИРОВАН':fmt(c.price)+' CR'}</div></button>`;
+  }).join('');
+  document.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>{
+    const next=+b.dataset.case;
+    if((cases[next]&&cases[next].premiumOnly&&!premium)||(cases[next]&&cases[next].unlockAt&&opened<cases[next].unlockAt))return;
+    selected=next;renderCases();caseInfo();$('drop').classList.add('hidden')
+  });
+  caseInfo();
+}
+function caseInfo(){if((cases[selected].premiumOnly&&!premium)||(cases[selected].unlockAt&&opened<cases[selected].unlockAt)){selected=0;renderCases();return}$('caseHint').textContent=cases[selected].name+' · '+(cases[selected].premiumOnly?'особая коллекция':cases[selected].unlockAt?'легендарная коллекция':'коллекция скинов');$('casePrice').textContent=fmt(cases[selected].price)+' CR';$('open').textContent='ОТКРЫТЬ КЕЙС · '+fmt(cases[selected].price)+' CR';}
+function tile(s){return `<div class="tile"><i>${s[3]}</i><b>${s[0].split('|')[0]}</b><span style="color:${col(s[1])}">${s[1]}</span></div>`}
+function chooseDrop(){const c=cases[selected],odds=c.weights||weights;let r=Math.random()*100,t=0,k=5;for(let i=0;i<6;i++){t+=odds[i];if(r<t){k=i;break}}return skins[c.ids[k]];}
+function openCase(){
+  if(busy)return;
+  const c=cases[selected];
+  if(balance<c.price){$('caseStatus').textContent='Недостаточно кредитов. Забери бонус в профиле.';return}
+  balance-=c.price;opened++;xp+=premium?45:30;progressQuest('open');
+  const win=chooseDrop(),track=[],N=56,winningIndex=48,ROLL_MS=5200;
+  for(let i=0;i<N;i++)track.push(skins[c.ids[Math.floor(Math.random()*c.ids.length)]]);
+  track[winningIndex]=win;
+  const reel=$('track'),viewport=reel.parentElement;viewport.classList.add('spinning');
+  reel.classList.remove('rolling');
+  reel.style.transition='none';
+  reel.style.transform='translate3d(0px,0,0)';
+  reel.innerHTML=track.map(tile).join('');
+  busy=true;
+  $('open').disabled=true;
+  $('drop').classList.add('hidden');
+  $('caseStatus').textContent='Кейс открывается...';
+  update();
+  let finished=false;
+  void reel.offsetWidth;
+  const tileRect=reel.children[winningIndex].getBoundingClientRect(),viewRect=viewport.getBoundingClientRect();
+  const distance=(tileRect.left+tileRect.width/2)-(viewRect.left+viewRect.width/2)+Math.round((Math.random()-.5)*50);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    // transition задаём inline: раньше inline "none" перебивал CSS-класс, и прокрутка не анимировалась
+    reel.style.transition=`transform ${ROLL_MS}ms cubic-bezier(.12,.62,.08,1)`;
+    reel.style.transform=`translate3d(${-distance}px,0,0)`;
+    let last=-1;
+    const loop=()=>{
+      if(finished)return;
+      const x=-new DOMMatrix(getComputedStyle(reel).transform).m41,idx=Math.floor((x+viewport.clientWidth/2-6)/90);
+      if(idx!==last){const o=reel.children[last];if(o)o.classList.remove('tick');const n=reel.children[idx];if(n)n.classList.add('tick');last=idx}
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  }));
+  const finish=()=>{
+    if(finished)return;
+    finished=true;
+    items.unshift({s:win,stat:Math.random()<.12});
+    viewport.classList.remove('spinning');reel.querySelectorAll('.tick').forEach(t=>t.classList.remove('tick'));
+    if(reel.children[winningIndex])reel.children[winningIndex].classList.add('winner');
+    busy=false;
+    $('open').disabled=false;
+    $('dropIcon').textContent=win[3];
+    $('dropName').textContent=win[0];
+    $('dropRarity').textContent=win[1];
+    $('dropValue').textContent=fmt(win[2])+' CR · виртуальная цена';
+    $('drop').classList.remove('hidden');
+    $('drop').classList.remove('reveal');void $('drop').offsetWidth;$('drop').classList.add('reveal');
+    $('caseStatus').textContent='Предмет добавлен в инвентарь';
+    update();
+  };
+  const onEnd=e=>{if(e.propertyName==='transform'){reel.removeEventListener('transitionend',onEnd);finish()}};
+  reel.addEventListener('transitionend',onEnd);
+  setTimeout(()=>{reel.removeEventListener('transitionend',onEnd);finish()},ROLL_MS+500);
+}
+function renderInventory(){
+  $('inventory').innerHTML=items.map((x,i)=>`<div class="skin"><div class="art">${x.s[3]}</div><strong>${x.s[0]}${x.stat?' · StatTrak™':''}</strong><div class="rarity" style="color:${col(x.s[1])}">${x.s[1]}</div><div class="price" style="font-size:12px;margin-top:6px">${fmt(x.s[2])} CR</div><div class="sell-row"><button class="primary sell-skin" data-sell="${i}">ПРОДАТЬ · ${fmt(Math.floor(x.s[2]*(premium?0.85:0.7)))} CR</button><button class="primary market-btn" data-list="${i}" ${marketListable(x)?'':'disabled'} title="Выставить на маркет за 100%">МАРКЕТ · ${fmt(x.s[2])} CR</button></div></div>`).join('');
+  $('empty').classList.toggle('hidden',items.length>0);
+  document.querySelectorAll('[data-sell]').forEach(b=>b.onclick=()=>sellSkin(+b.dataset.sell));
+  document.querySelectorAll('[data-list]').forEach(b=>b.onclick=()=>listOnMarket(+b.dataset.list));
+}
+function sellSkin(index){
+  if(busy || !items[index])return;
+  const item=removeItemAt(index);
+  const payout=Math.floor(item.s[2]*(premium?0.85:0.7));
+  balance+=payout;progressQuest('sell');
+  $('caseStatus').textContent='Продано: '+item.s[0]+' · получено '+fmt(payout)+' CR';
+  update();
+}
+function removeItemAt(index){
+  const item=items.splice(index,1)[0];
+  if(source===index){source=null;target=null}else if(source!==null && source>index){source--}
+  return item;
+}
+function sellAllSkins(){
+  if(!items.length || busy)return;
+  const payout=items.reduce((sum,item)=>sum+Math.floor(item.s[2]*(premium?0.85:0.7)),0);
+  const amount=items.length;
+  items=[];
+  source=null;target=null;balance+=payout;progressQuest('sell');
+  $('caseStatus').textContent='Продано предметов: '+amount+' · получено '+fmt(payout)+' CR';
+  update();
+}
+function renderUpgrade(){ $('upgradeSources').innerHTML=items.map((x,i)=>`<button class="skin" data-source="${i}" style="${source===i?'border-color:#ed55d5':''}"><div class="art">${x.s[3]}</div><strong>${x.s[0]}</strong><div class="price">${fmt(x.s[2])} CR</div></button>`).join('')||'<p class="muted">Сначала открой кейс.</p>';document.querySelectorAll('[data-source]').forEach(b=>b.onclick=()=>{source=+b.dataset.source;target=null;renderUpgrade()});let base=source===null?0:(items[source]&&items[source].s[2])||0;let targets=skins.map((s,i)=>({s,i})).filter(x=>x.s[2]>base).slice(0,12);$('upgradeTargets').innerHTML=targets.map(x=>`<button class="skin" data-target="${x.i}" style="${target===x.i?'border-color:#ed55d5':''}"><div class="art">${x.s[3]}</div><strong>${x.s[0]}</strong><div class="price">${fmt(x.s[2])} CR</div></button>`).join('')||'<p class="muted">Выбери исходный предмет.</p>';document.querySelectorAll('[data-target]').forEach(b=>b.onclick=()=>{target=+b.dataset.target;renderUpgrade()});let valid=source!==null&&items[source]&&target!==null;const uc=valid?upChance(skins[target],items[source].s):null;let chance=uc?uc.chance:0;$('chance').textContent=chance+'%';upStreakUI(uc);$('upgradeHint').textContent=valid?'Цель: '+skins[target][0]:'Выбери оба предмета';$('tryUpgrade').disabled=!valid||busy;if(!busy){$('upgradeSourceIcon').textContent=source!==null&&items[source]?items[source].s[3]:'🎒';$('upgradeSourceName').textContent=source!==null&&items[source]?items[source].s[0]:'ВАШ ПРЕДМЕТ';$('upgradeTargetIcon').textContent=target!==null?skins[target][3]:'❔';$('upgradeTargetName').textContent=target!==null?skins[target][0]:'ЦЕЛЬ';$('upgradeMeterFill').style.width=chance+'%';$('upgradeChanceLabel').textContent=chance+'% ШАНС'+(uc&&uc.bonus&&!uc.penalty?' (+'+uc.bonus+'% бонус)':'');$('upgradeMarker').style.transition='none';$('upgradeMarker').style.transform='translateX(0)';$('upgradeStage').classList.remove('running','success','fail');$('upgradeRoll').textContent=valid?'ГОТОВ К АПГРЕЙДУ':'ВЫБЕРИ ПРЕДМЕТ И ЦЕЛЬ';}}
+const UP_STEP=5,UP_CAP=90,UP_PEN=50;
+function upChance(g,s){
+  const base=Math.max(3,Math.min(75,Math.floor(s[2]/g[2]*70))),bonus=upStreak*UP_STEP;
+  if(base+bonus>=UP_CAP)return {base,bonus,chance:UP_PEN,penalty:true};
+  return {base,bonus,chance:base+bonus,penalty:false};
+}
+function upStreakUI(uc){
+  const el=$('upStreakInfo');if(!el)return;
+  el.innerHTML=`🔥 Серия побед: <b>${upStreak}</b> · бонус <b>+${upStreak*UP_STEP}%</b>`+(uc?(uc.penalty?`<br><span class="bt-neg">⚠️ Достигнут лимит ${UP_CAP}%: эта попытка с шансом ${UP_PEN}%, затем серия обнулится</span>`:uc.bonus?`<br><span class="bt-pos">Шанс: ${uc.base}% + ${uc.bonus}% бонус</span>`:''):'');
+}
+upStreakUI(null);
+function upgrade(){
+  if(source===null||target===null||busy||!items[source])return;
+  const s=items[source].s,g=skins[target],uc=upChance(g,s),chance=uc.chance;
+  const roll=Math.random()*100,success=roll<chance;
+  items.splice(source,1);source=null;target=null;busy=true;
+  $('tryUpgrade').disabled=true;
+  $('upgradeStatus').textContent='Апгрейд запущен...';
+  $('upgradeSourceIcon').textContent=s[3];$('upgradeSourceName').textContent=s[0];
+  $('upgradeTargetIcon').textContent=g[3];$('upgradeTargetName').textContent=g[0];
+  $('upgradeMeterFill').style.width=chance+'%';
+  $('upgradeChanceLabel').textContent=chance+'% ШАНС УСПЕХА';
+  const marker=$('upgradeMarker'),stage=$('upgradeStage');
+  stage.classList.remove('success','fail');stage.classList.add('running');
+  marker.style.transition='none';marker.style.left='0%';
+  $('upgradeRoll').textContent='ПРОВЕРКА ШАНСА...';
+  $('upgradeStatus').textContent='Индикатор движется — удача решит исход!';
+  update();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    marker.style.transition='left 3.1s cubic-bezier(.08,.72,.12,1)';
+    marker.style.left=`${Math.min(99,Math.max(0,roll))}%`;
+  }));
+  let done=false;
+  const finish=()=>{
+    if(done)return;done=true;
+    marker.removeEventListener('transitionend',onEnd);
+    stage.classList.remove('running');
+    const sOld=upStreak;if(uc.penalty||!success)upStreak=0;else upStreak++;
+    const sMsg=uc.penalty?' · Серия 🔥 сброшена (лимит '+UP_CAP+'%)':success?' · Серия 🔥 '+upStreak+' (+'+upStreak*UP_STEP+'% к шансу)':sOld?' · Серия сбита':'';
+    if(success){
+      items.unshift({s:g,stat:false});xp+=50;
+      $('upgradeStatus').textContent='УСПЕХ! Получен '+g[0]+sMsg;
+    }else{
+      $('upgradeStatus').textContent='Неудача. Исходный предмет израсходован.'+sMsg;
+    }
+    busy=false;update();scheduleSave();
+    stage.classList.add(success?'success':'fail');
+    $('upgradeRoll').textContent=success?'★ УСПЕХ! ★':'✕ НЕУДАЧА';
+  };
+  const onEnd=e=>{if(e.propertyName==='left')finish()};
+  marker.addEventListener('transitionend',onEnd);
+  setTimeout(finish,3400);
+}
+
+// ===================== ИГРОВОЙ МАРКЕТ (Supabase) =====================
+// Использует тот же клиент `cloud` и аккаунт игрока, что и облачные сохранения.
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let marketReady=false,marketBusy=false,marketTab='buy',marketLots=[],myLots=[],marketLoaded=false,marketChannel=null,marketTimer=null;
+const MARKET_ERRORS={
+  listing_unavailable:'Лот уже купили или сняли с продажи.',
+  item_not_listable:'Этот предмет нельзя выставить на маркет.',
+  too_many_listings:'Максимум 20 активных лотов одновременно.',
+  not_authenticated:'Войди в аккаунт, чтобы пользоваться маркетом.'
+};
+const marketErr=e=>{const m=String((e&&e.message)||e||'');const k=Object.keys(MARKET_ERRORS).find(x=>m.includes(x));return k?MARKET_ERRORS[k]:'Ошибка маркета: '+m};
+function marketMsg(t){const el=$('marketStatus');if(el)el.textContent=t}
+// После загрузки из облака item.s — копия массива, поэтому ищем скин по названию.
+const skinIdx=item=>skins.findIndex(s=>item&&item.s&&s[0]===item.s[0]);
+function marketListable(item){const i=skinIdx(item);return marketReady&&!marketBusy&&!busy&&i>=0&&skins[i][1]!=='СЕКРЕТНОЕ'}
+
+function startMarket(){
+  if(!cloud||!currentUser||marketReady)return;
+  marketReady=true;
+  claimMarketPayouts();
+  marketChannel=cloud.channel('market').on('postgres_changes',{event:'*',schema:'public',table:'market_listings'},()=>{
+    if(!$('page-market').classList.contains('hidden'))loadMarket(true);
+    claimMarketPayouts();
+  }).subscribe();
+  marketTimer=setInterval(()=>{claimMarketPayouts();claimAdminGrants()},30000);grantStart(); setTimeout(()=>{startChat();lbPush(true)},2500);
+  update();
+  if(!$('page-market').classList.contains('hidden'))loadMarket();
+}
+function stopMarket(){
+  marketReady=false;marketLots=[];myLots=[];marketLoaded=false;
+  if(marketChannel){cloud.removeChannel(marketChannel);marketChannel=null}
+  clearInterval(marketTimer);marketTimer=null; stopChat();grantStop();
+  renderMarket();
+}
+
+// Деньги за проданные лоты (накопились, пока игрок был офлайн или прямо сейчас).
+async function claimMarketPayouts(){
+  if(!marketReady||loadingCloud)return;
+  const {data,error}=await cloud.rpc('claim_payouts');
+  const sum=Number(data)||0;
+  if(error||sum<=0)return;
+  balance+=sum;
+  const t='💰 Твои лоты купили! Получено с маркета: +'+fmt(sum)+' CR';
+  marketMsg(t);$('caseStatus').textContent=t;
+  update();await persistNow();
+  if(!$('page-market').classList.contains('hidden'))loadMarket(true);
+}
+
+async function loadMarket(silent){
+  if(!marketReady){renderMarket();return}
+  if(!silent)marketMsg('Загрузка лотов…');
+  const uid=currentUser.id;
+  const [a,b]=await Promise.all([
+    cloud.from('market_listings').select('*').eq('status','active').neq('seller_id',uid).order('created_at',{ascending:false}).limit(60),
+    cloud.from('market_listings').select('*').eq('seller_id',uid).order('created_at',{ascending:false}).limit(40)
+  ]);
+  if(a.error||b.error){marketMsg(marketErr(a.error||b.error));return}
+  marketLots=a.data;myLots=b.data;marketLoaded=true;
+  if(!silent)marketMsg('');
+  renderMarket();
+}
+
+async function listOnMarket(index){
+  const item=items[index];
+  if(!item||!marketListable(item))return;
+  marketBusy=true;
+  // Сначала убираем предмет и сохраняем профиль — так скин нельзя продублировать.
+  removeItemAt(index);update();await persistNow();
+  const {data,error}=await cloud.rpc('list_item',{p_skin_idx:skinIdx(item),p_stattrak:!!item.stat,p_nick:nick});
+  marketBusy=false;
+  if(error){items.unshift(item);$('caseStatus').textContent=marketErr(error);marketMsg(marketErr(error));update();await persistNow();return}
+  $('caseStatus').textContent='🛒 '+item.s[0]+' выставлен на маркет за '+fmt(data.price)+' CR';
+  marketMsg('Лот выставлен: '+item.s[0]);
+  update();loadMarket(true);
+}
+
+async function buyLot(id){
+  const lot=marketLots.find(x=>x.id===id);
+  if(!lot||marketBusy||!marketReady)return;
+  if(balance<lot.price){marketMsg('Недостаточно кредитов для покупки.');return}
+  marketBusy=true;renderMarket();marketMsg('Покупка…');
+  const {data,error}=await cloud.rpc('buy_listing',{p_id:id});
+  marketBusy=false;
+  if(error){marketMsg(marketErr(error));loadMarket(true);return}
+  const s=skins[data.skin_idx];
+  balance-=data.price;
+  if(s)items.unshift({s,stat:data.stattrak});
+  marketMsg('✅ Куплено: '+(s?s[0]:'предмет')+' за '+fmt(data.price)+' CR');
+  update();await persistNow();loadMarket(true);
+}
+
+async function cancelLot(id){
+  if(marketBusy||!marketReady)return;
+  marketBusy=true;renderMarket();
+  const {data,error}=await cloud.rpc('cancel_listing',{p_id:id});
+  marketBusy=false;
+  if(error){marketMsg(marketErr(error));loadMarket(true);return}
+  const s=skins[data.skin_idx];
+  if(s)items.unshift({s,stat:data.stattrak});
+  marketMsg('Лот снят, предмет вернулся в инвентарь.');
+  update();await persistNow();loadMarket(true);
+}
+
+function lotCard(l,mine){
+  const s=skins[l.skin_idx];if(!s)return '';
+  const name=esc(s[0])+(l.stattrak?' · StatTrak™':'');
+  let action;
+  if(!mine)action=`<button class="primary full" data-buy="${esc(l.id)}" style="margin-top:10px" ${marketBusy||balance<l.price?'disabled':''}>${balance<l.price?'НЕ ХВАТАЕТ CR':'КУПИТЬ · '+fmt(l.price)+' CR'}</button>`;
+  else if(l.status==='active')action=`<div class="lot-status" style="color:#e8a4ff">● НА ПРОДАЖЕ</div><button class="decoration-btn" data-cancel="${esc(l.id)}" style="width:100%;margin-top:8px" ${marketBusy?'disabled':''}>СНЯТЬ С ПРОДАЖИ</button>`;
+  else if(l.status==='sold')action=`<div class="lot-status" style="color:#39d98a">✓ ПРОДАНО${l.sold_at?' · '+esc(new Date(l.sold_at).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})):''}</div>`;
+  else action=`<div class="lot-status muted">СНЯТ С ПРОДАЖИ</div>`;
+  return `<div class="skin"><div class="art">${s[3]}</div><strong>${name}</strong><div class="rarity" style="color:${col(s[1])}">${esc(s[1])}</div><div class="price" style="font-size:12px;margin-top:6px">${fmt(l.price)} CR</div>${mine?'':`<div class="seller">Продавец: ${esc(l.seller_nick)}</div>`}${action}</div>`;
+}
+
+function renderMarket(){
+  const host=$('marketList');if(!host)return;
+  const badge=$('marketBadge');
+  badge.className='market-badge '+(marketReady?'on':'off');
+  badge.textContent=marketReady?'● ОНЛАЙН':cloudConfigured?'ВОЙДИ В АККАУНТ':'НЕ НАСТРОЕН';
+  $('marketQuickRate').textContent=premium?'85%':'70%';
+  document.querySelectorAll('[data-market-tab]').forEach(b=>b.classList.toggle('active',b.dataset.marketTab===marketTab));
+  const q=($('marketSearch').value||'').trim().toLowerCase();
+  const list=(marketTab==='buy'?marketLots:myLots).filter(l=>!q||((skins[l.skin_idx]||[])[0]||'').toLowerCase().includes(q));
+  host.innerHTML=list.map(l=>lotCard(l,marketTab==='mine')).join('');
+  $('marketEmpty').classList.toggle('hidden',list.length>0||!marketLoaded);
+  $('marketEmpty').textContent=marketTab==='buy'?'Сейчас никто ничего не продаёт. Выстави свой скин из инвентаря!':'У тебя пока нет лотов. Нажми «Маркет» на скине в инвентаре.';
+  host.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>buyLot(b.dataset.buy));
+  host.querySelectorAll('[data-cancel]').forEach(b=>b.onclick=()=>cancelLot(b.dataset.cancel));
+}
+document.querySelectorAll('[data-market-tab]').forEach(b=>b.onclick=()=>{marketTab=b.dataset.marketTab;renderMarket()});
+$('marketSearch').oninput=renderMarket;
+$('marketRefresh').onclick=()=>loadMarket();
+
+
+// ===================== ЧАТ (Supabase) =====================
+// Общий чат + личные сообщения + фото. Таблицы создаются файлом chat_setup.sql.
+const KAOMOJI=['¯\\_(ツ)_/¯','(╯°□°)╯︵ ┻━┻','┬─┬ノ( º _ ºノ)','( ͡° ͜ʖ ͡°)','ಠ_ಠ','ヽ(´▽`)/','ʕ•ᴥ•ʔ','(づ｡◕‿‿◕｡)づ','¬_¬','(ノಠ益ಠ)ノ','( •_•)>⌐■-■','(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧','😂','🔥','👍','💀','❤️','😎','🎉','😭'];
+let chatReady=false,chatChannel=null,chatTimer=null,chatPeers=[],chatOnline=new Set(),chatMsgs=[],chatConv='global',chatUnread={},chatPending='',chatLastSend=0,chatSetupErr='';
+const CHAT_COLS='id,sender_id,sender_nick,recipient_id,body,created_at,has_image';
+const chatMe=()=>currentUser&&currentUser.id;
+const chatPageOpen=()=>!$('page-chat').classList.contains('hidden');
+const chatErr=e=>{const m=String((e&&e.message)||e||'');if(/has_image/i.test(m))return 'Обнови базу: запусти chat_setup.sql в Supabase заново (SQL Editor).';return /does not exist|schema cache|relation/i.test(m)?'Чат ещё не настроен: запусти chat_setup.sql в Supabase (SQL Editor).':'Ошибка чата: '+m};
+const convOf=m=>m.recipient_id==null?'global':(m.sender_id===chatMe()?m.recipient_id:m.sender_id);
+const peerNick=id=>{const p=chatPeers.find(x=>x.user_id===id);return p?p.nick:'Игрок'};
+function chatNote(t){const el=$('chatNote');if(el)el.textContent=t||''}
+
+async function startChat(){
+  if(!cloud||!currentUser||chatReady)return;
+  chatReady=true;chatSetupErr='';const me=chatMe();
+  const up=await cloud.from('chat_profiles').upsert({user_id:me,nick:nick.slice(0,20),last_seen:new Date().toISOString()},{onConflict:'user_id'});
+  if(!chatReady)return;
+  if(up.error){chatSetupErr=chatErr(up.error);renderChat();return}
+  await Promise.all([loadChatData(),loadMyBan(),loadOwners()]);
+  if(!chatReady)return;
+  chatChannel=cloud.channel('chat-room',{config:{presence:{key:me}}})
+    .on('postgres_changes',{event:'INSERT',schema:'public',table:'chat_messages'},p=>onChatInsert(p.new))
+    .on('postgres_changes',{event:'DELETE',schema:'public',table:'chat_messages'},p=>{const id=p.old&&p.old.id;if(!id)return;chatMsgs=chatMsgs.filter(x=>x.id!==id);renderChatLog()})
+    .on('presence',{event:'sync'},()=>{chatOnline=new Set(Object.keys(chatChannel.presenceState()));renderChatSide();renderChatHead()})
+    .subscribe(st=>{if(st==='SUBSCRIBED')chatChannel.track({nick})});
+  chatTimer=setInterval(chatHeartbeat,60000);voiceInboxStart();
+  renderChat();
+}
+function stopChat(){
+  chatReady=false;voiceLeave();voiceInboxStop();lbReset();
+  if(chatChannel&&cloud)cloud.removeChannel(chatChannel);
+  chatChannel=null;clearInterval(chatTimer);chatTimer=null;
+  chatPeers=[];chatOnline=new Set();chatMsgs=[];chatUnread={};chatConv='global';chatPending='';chatSetupErr='';
+  renderChatPrev();renderChat();
+}
+async function loadChatData(){
+  const [pr,g,d]=await Promise.all([
+    cloud.from('chat_profiles').select('user_id,nick,last_seen').order('last_seen',{ascending:false}).limit(200),
+    cloud.from('chat_messages').select(CHAT_COLS).is('recipient_id',null).order('created_at',{ascending:false}).limit(60),
+    cloud.from('chat_messages').select(CHAT_COLS).not('recipient_id','is',null).order('created_at',{ascending:false}).limit(100)
+  ]);
+  const err=pr.error||g.error||d.error;
+  if(err){chatSetupErr=chatErr(err);return}
+  chatPeers=pr.data.filter(p=>p.user_id!==chatMe());
+  const byId={};g.data.concat(d.data).forEach(m=>{byId[m.id]=m});
+  chatMsgs=Object.keys(byId).map(k=>byId[k]).sort((a,b)=>a.created_at<b.created_at?-1:1);
+}
+async function chatHeartbeat(){
+  if(!chatReady||chatSetupErr)return;
+  await cloud.from('chat_profiles').upsert({user_id:chatMe(),nick:nick.slice(0,20),last_seen:new Date().toISOString()},{onConflict:'user_id'});
+  const {data}=await cloud.from('chat_profiles').select('user_id,nick,last_seen').order('last_seen',{ascending:false}).limit(200);
+  if(data&&chatReady){chatPeers=data.filter(p=>p.user_id!==chatMe());renderChatSide();renderChatHead()}
+  const wasBan=!!myBan;await loadMyBan();if(wasBan!==!!myBan)renderChatLog();
+}
+function chatSyncNick(){
+  if(!chatReady||chatSetupErr)return;
+  cloud.from('chat_profiles').upsert({user_id:chatMe(),nick:nick.slice(0,20),last_seen:new Date().toISOString()},{onConflict:'user_id'});
+  if(chatChannel)chatChannel.track({nick});
+}
+function onChatInsert(m){
+  if(!m||chatMsgs.some(x=>x.id===m.id))return;
+  if(m.image)m.has_image=true;
+  chatMsgs.push(m);if(chatMsgs.length>600)chatMsgs.shift();
+  const mine=m.sender_id===chatMe(),c=convOf(m);
+  if(!mine){
+    const p=chatPeers.find(x=>x.user_id===m.sender_id);
+    if(p)p.nick=m.sender_nick;else chatPeers.push({user_id:m.sender_id,nick:m.sender_nick,last_seen:m.created_at});
+  }
+  const seen=chatPageOpen()&&c===chatConv&&!document.hidden;
+  if(!mine&&!seen)chatUnread[c]=(chatUnread[c]||0)+1;
+  if(c===chatConv)renderChatLog(mine);
+  renderChatSide();updateChatBadge();
+}
+
+async function sendChat(){
+  if(!chatReady||chatSetupErr)return;
+  const input=$('chatInput'),body=input.value.trim().slice(0,500);
+  if(!body&&!chatPending)return;
+  if(banActive(myBan)){chatNote(banText(myBan));return}
+  if(Date.now()-chatLastSend<800){chatNote('Не так быстро 🙂');return}
+  chatLastSend=Date.now();
+  const row={sender_id:chatMe(),sender_nick:nick.slice(0,20),body:body,image:chatPending||null,recipient_id:chatConv==='global'?null:chatConv};
+  $('chatSend').disabled=true;
+  const {data,error}=await cloud.from('chat_messages').insert(row).select().single();
+  $('chatSend').disabled=false;
+  if(error){if(/row-level security|violates/i.test(String(error.message||''))){await loadMyBan();if(myBan){chatNote(banText(myBan));renderChatLog();return}}chatNote(chatErr(error));return}
+  input.value='';chatPending='';chatNote('');renderChatPrev();$('emojiPop').classList.add('hidden');
+  onChatInsert(data);
+}
+async function loadChatImage(id,btn){
+  btn.disabled=true;btn.textContent='Загрузка…';
+  const {data,error}=await cloud.from('chat_messages').select('image').eq('id',id).single();
+  if(error||!data||!data.image){btn.disabled=false;btn.textContent='Не удалось, нажми ещё раз';return}
+  const m=chatMsgs.find(x=>x.id===id);if(m){m.image=data.image;renderChatLog()}
+}
+async function deleteChatMsg(id){
+  const {error}=await cloud.from('chat_messages').delete().eq('id',id);
+  if(error){chatNote(chatErr(error));return}
+  chatMsgs=chatMsgs.filter(x=>x.id!==id);renderChatLog();
+}
+
+// Фото сжимаем в браузере (до ~900px, JPEG) и храним прямо в сообщении.
+function chatPickImage(file){
+  if(!file)return;
+  if(!/^image\//.test(file.type)){chatNote('Это не картинка.');return}
+  if(file.size>15*1024*1024){chatNote('Файл слишком большой (максимум 15 МБ).');return}
+  const url=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{
+    let out='';
+    const steps=[[900,.75],[700,.65],[520,.55]];
+    for(let i=0;i<steps.length;i++){
+      const k=Math.min(1,steps[i][0]/Math.max(img.width,img.height));
+      const c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*k));c.height=Math.max(1,Math.round(img.height*k));
+      const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+      out=c.toDataURL('image/jpeg',steps[i][1]);if(out.length<=400000)break;
+    }
+    URL.revokeObjectURL(url);
+    if(out.length>440000){chatNote('Фото слишком тяжёлое, выбери другое.');return}
+    chatPending=out;chatNote('');renderChatPrev();
+  };
+  img.onerror=()=>{URL.revokeObjectURL(url);chatNote('Не удалось открыть изображение.')};
+  img.src=url;
+}
+function renderChatPrev(){
+  const el=$('chatPrev');if(!el)return;
+  el.classList.toggle('hidden',!chatPending);
+  el.innerHTML=chatPending?`<img src="${esc(chatPending)}" alt="превью"><button class="decoration-btn" id="chatPrevX" type="button">✕ УБРАТЬ</button>`:'';
+  const x=$('chatPrevX');if(x)x.onclick=()=>{chatPending='';renderChatPrev()};
+}
+function openLightbox(src){
+  const box=document.createElement('div');box.className='lightbox';
+  const im=document.createElement('img');im.src=src;box.appendChild(im);
+  box.onclick=()=>box.remove();document.body.appendChild(box);
+}
+
+function msgHtml(m){
+  const mine=m.sender_id===chatMe();
+  const t=new Date(m.created_at).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+  const big=m.body&&!m.image&&KAOMOJI.indexOf(m.body.trim())>=0;
+  const img=m.image&&/^data:image\/(jpeg|png|webp|gif);base64,/.test(m.image)?`<img src="${esc(m.image)}" alt="фото" data-img="1" loading="lazy">`:'';
+  const lazy=!img&&m.has_image?`<button class="chat-imgload" data-load="${esc(m.id)}" type="button">🖼 Показать фото</button>`:'';
+  const own=ownerSet.has(m.sender_id),ann=own&&m.recipient_id==null&&/^📢/.test(m.body||'');
+  const ban=isOwner&&!mine&&!own?`<button class="msg-ban" data-ban="${esc(m.sender_id)}" data-bnick="${esc(m.sender_nick)}" title="Забанить" type="button">🔨</button>`:'';
+  return `<div class="msg ${mine?'me':''} ${big?'big':''} ${own?'owner':''} ${ann?'announce':''}"><div class="who"${mine?'':` data-dm="${esc(m.sender_id)}" title="Написать в личку"`}>${esc(m.sender_nick)}${ownBadge(m.sender_id)}<span class="time">${t}</span>${ban}${mine||isOwner?`<button class="msg-del" data-del="${esc(m.id)}" title="Удалить" type="button">✕</button>`:''}</div>${m.body?`<div class="txt">${esc(m.body)}</div>`:''}${img}${lazy}</div>`;
+}
+function setChatEnabled(on){['chatInput','chatSend','chatEmoji','chatFile'].forEach(id=>{const el=$(id);if(el)el.disabled=!on})}
+function renderChat(){renderChatSide();renderChatHead();renderChatLog(true);updateChatBadge();renderVoice()}
+function renderChatHead(){
+  const h=$('chatHead'),st=$('chatState');if(!h)return;
+  st.className='market-badge '+(chatReady&&!chatSetupErr?'on':'off');
+  st.textContent=chatReady&&!chatSetupErr?'● ОНЛАЙН':(chatSetupErr?'НЕ НАСТРОЕН':'ВОЙДИ В АККАУНТ');
+  if(chatConv==='global'){h.innerHTML=`🌐 Общий чат <small>${chatReady?chatOnline.size+' онлайн · ':''}пишут все игроки</small>`}
+  else{const on=chatOnline.has(chatConv);h.innerHTML=`💬 ${esc(peerNick(chatConv))} <small>${on?'● в сети':'не в сети'} · личные сообщения</small><button class="decoration-btn" id="chatCall" type="button">${vc&&vc.peerId===chatConv?'📞 В звонке':'📞 Позвонить'}</button><button class="decoration-btn" id="chatProf" type="button">👤 Профиль</button><button class="decoration-btn" id="chatBack" type="button" style="margin-left:0">← Общий чат</button>`;$('chatBack').onclick=()=>openConv('global');$('chatCall').onclick=()=>voiceCallUser(chatConv);$('chatProf').onclick=()=>openProfile(chatConv)}
+}
+function renderChatSide(){
+  const host=$('chatList');if(!host)return;
+  const q=($('chatSearch').value||'').trim().toLowerCase();
+  const last={};chatMsgs.forEach(m=>{const c=convOf(m);if(c!=='global')last[c]=m.created_at});
+  const peers=chatPeers.filter(p=>!q||(p.nick||'').toLowerCase().indexOf(q)>=0).sort((a,b)=>{
+    const la=last[a.user_id]||'',lb=last[b.user_id]||'';if(la!==lb)return la<lb?1:-1;
+    const oa=chatOnline.has(a.user_id),ob=chatOnline.has(b.user_id);if(oa!==ob)return oa?-1:1;
+    return (a.nick||'').localeCompare(b.nick||'')});
+  const badge=c=>chatUnread[c]?`<span class="unread">${chatUnread[c]>99?'99+':chatUnread[c]}</span>`:'';
+  host.innerHTML=`<button class="chat-conv ${chatConv==='global'?'active':''}" data-conv="global" type="button">🌐 <span class="cn">Общий чат</span>${badge('global')}</button><div class="chat-sep">ИГРОКИ · ${peers.length}</div>`+
+    (peers.map(p=>`<button class="chat-conv ${chatConv===p.user_id?'active':''}" data-conv="${esc(p.user_id)}" type="button"><span class="dot ${chatOnline.has(p.user_id)?'on':''}"></span><span class="cn">${esc(p.nick||'Игрок')}</span>${badge(p.user_id)}</button>`).join('')||'<div class="muted" style="font-size:12px;padding:6px">'+(chatReady?'Пока никого нет.':'—')+'</div>');
+  host.querySelectorAll('[data-conv]').forEach(b=>b.onclick=()=>openConv(b.dataset.conv));
+}
+function renderChatLog(forceBottom){
+  const log=$('chatLog');if(!log)return;
+  if(!chatReady||chatSetupErr){
+    log.innerHTML=`<div class="chat-empty">${esc(chatSetupErr||'Войди в аккаунт, чтобы пользоваться чатом. В гостевом режиме он недоступен.')}</div>`;
+    setChatEnabled(false);return;
+  }
+  setChatEnabled(!banActive(myBan));if(banActive(myBan))chatNote(banText(myBan));
+  const near=log.scrollHeight-log.scrollTop-log.clientHeight<90;
+  const list=chatMsgs.filter(m=>convOf(m)===chatConv).slice(-120);
+  log.innerHTML=list.length?list.map(msgHtml).join(''):`<div class="chat-empty">${chatConv==='global'?'Пока тут тихо. Напиши первым 👋':'Это начало вашей переписки с '+esc(peerNick(chatConv))+'.'}</div>`;
+  log.querySelectorAll('[data-dm]').forEach(el=>el.onclick=()=>openConv(el.dataset.dm));
+  log.querySelectorAll('[data-del]').forEach(el=>el.onclick=e=>{e.stopPropagation();deleteChatMsg(el.dataset.del)});
+  log.querySelectorAll('[data-ban]').forEach(el=>el.onclick=e=>{e.stopPropagation();ownBanDialog(el.dataset.ban,el.dataset.bnick)});
+  log.querySelectorAll('[data-img]').forEach(el=>el.onclick=()=>openLightbox(el.src));
+  log.querySelectorAll('[data-load]').forEach(el=>el.onclick=()=>loadChatImage(el.dataset.load,el));
+  if(near||forceBottom)log.scrollTop=log.scrollHeight;
+}
+function updateChatBadge(){
+  const n=Object.keys(chatUnread).reduce((a,k)=>a+chatUnread[k],0),el=$('chatBadge');if(!el)return;
+  el.textContent=n>99?'99+':n;el.classList.toggle('hidden',!n);
+}
+function openConv(c){
+  chatConv=c;chatUnread[c]=0;chatNote('');
+  renderChat();
+  const log=$('chatLog');if(log)log.scrollTop=log.scrollHeight;
+}
+function chatOpen(){chatUnread[chatConv]=0;renderChat();const log=$('chatLog');if(log)log.scrollTop=log.scrollHeight}
+
+
+// ===================== ГОЛОС (WebRTC + Supabase Realtime) =====================
+// Аудио идёт напрямую между игроками (mesh), Supabase Realtime передаёт только служебные сигналы.
+// Если у кого-то голос не соединяется (мобильный интернет / строгий NAT) — добавь TURN-сервер сюда:
+// {urls:'turn:твой-сервер:3478',username:'...',credential:'...'}
+const VOICE_ICE=[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'}];
+const VOICE_MAX=6;
+let vc=null,vcInbox=null,incomingCall=null,ringTimer=null,incomingTimer=null;
+const dmRoom=(a,b)=>'dm_'+[a,b].sort().join('_');
+function voiceToast(t){const el=$('voiceToast');el.textContent=t;el.classList.remove('hidden');clearTimeout(voiceToast.t);voiceToast.t=setTimeout(()=>el.classList.add('hidden'),5000)}
+
+async function voiceJoin(room,kind,peerId){
+  if(!chatReady||chatSetupErr){voiceToast('Войди в аккаунт, чтобы пользоваться голосом.');return false}
+  if(vc)voiceLeave();
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.RTCPeerConnection){voiceToast('Браузер не поддерживает голос (нужен HTTPS и свежий Chrome/Safari/Firefox).');return false}
+  let stream;
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false})}
+  catch(e){voiceToast('Нет доступа к микрофону: разреши его в настройках браузера.');return false}
+  if(!chatReady){stream.getTracks().forEach(t=>t.stop());return false}
+  const me=chatMe();
+  const s={room,kind,peerId:peerId||null,stream,pcs:{},audios:{},members:{},muted:false,deaf:false,ctx:null,an:{},speaking:{},conn:{},pend:{},timer:null,channel:null,left:false,ts:Date.now()};
+  vc=s;
+  try{const AC=window.AudioContext||window.webkitAudioContext;s.ctx=new AC();if(s.ctx.state==='suspended')s.ctx.resume();voiceAnalyser(s,me,stream)}catch(e){}
+  const ch=cloud.channel('voice:'+room,{config:{presence:{key:me},broadcast:{self:false}}});
+  s.channel=ch;
+  ch.on('broadcast',{event:'sig'},m=>voiceSignal(s,m.payload))
+    .on('presence',{event:'sync'},()=>voiceSync(s))
+    .on('presence',{event:'leave'},m=>{if(m.key!==me){voiceDrop(s,m.key);renderVoice()}})
+    .subscribe(st=>{if(st==='SUBSCRIBED'&&!s.left)ch.track({nick:nick,muted:false,ts:s.ts})});
+  s.timer=setInterval(()=>voiceTick(s),150);
+  renderVoice();renderChatHead();
+  return true;
+}
+function voiceLeave(){
+  const s=vc;if(!s)return;
+  s.left=true;vc=null;clearInterval(s.timer);clearTimeout(ringTimer);
+  if(s.kind==='dm'&&s.peerId&&!s.members[s.peerId])sendInbox(s.peerId,'cancel',{from:chatMe()});
+  Object.keys(s.pcs).forEach(id=>{try{s.pcs[id].close()}catch(e){}});
+  Object.keys(s.audios).forEach(id=>{const a=s.audios[id];a.srcObject=null;a.remove()});
+  s.stream.getTracks().forEach(t=>t.stop());
+  try{s.ctx&&s.ctx.close()}catch(e){}
+  try{cloud.removeChannel(s.channel)}catch(e){}
+  renderVoice();renderChatHead();
+}
+function voiceSync(s){
+  if(s.left||vc!==s)return;
+  const st=s.channel.presenceState(),me=chatMe(),ids=Object.keys(st);
+  s.members={};
+  ids.forEach(id=>{const m=st[id][0]||{};s.members[id]={nick:String(m.nick||peerNick(id)).slice(0,20),muted:!!m.muted,ts:+m.ts||0}});
+  if(s.members[me]){
+    const cap=s.kind==='dm'?2:VOICE_MAX;
+    const order=ids.slice().sort((a,b)=>(s.members[a].ts-s.members[b].ts)||(a<b?-1:1));
+    if(order.indexOf(me)>=cap){voiceToast('Комната заполнена ('+cap+'/'+cap+').');voiceLeave();return}
+  }
+  // Чтобы оба не звонили друг другу одновременно, предложение шлёт игрок с меньшим id.
+  ids.forEach(id=>{
+    if(id===me||s.pcs[id])return;
+    if(s.kind==='dm'&&id!==s.peerId)return;
+    if(me<id)voiceCall(s,id);
+  });
+  if(s.kind==='dm'&&s.members[s.peerId])clearTimeout(ringTimer);
+  renderVoice();
+}
+function voiceMakePc(s,id){
+  const pc=new RTCPeerConnection({iceServers:VOICE_ICE});
+  s.pcs[id]=pc;s.conn[id]='connecting';s.pend[id]=s.pend[id]||[];
+  s.stream.getTracks().forEach(t=>pc.addTrack(t,s.stream));
+  pc.onicecandidate=e=>{if(e.candidate)voiceSend(s,id,'ice',e.candidate.toJSON())};
+  pc.ontrack=e=>{
+    const st=e.streams&&e.streams[0];if(!st)return;
+    let a=s.audios[id];
+    if(!a){a=document.createElement('audio');a.autoplay=true;a.setAttribute('playsinline','');$('voiceAudio').appendChild(a);s.audios[id]=a}
+    a.srcObject=st;a.muted=s.deaf;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{});
+    voiceAnalyser(s,id,st);
+  };
+  pc.onconnectionstatechange=()=>{
+    if(vc!==s||s.pcs[id]!==pc)return;
+    s.conn[id]=pc.connectionState;renderVoice();
+    if(pc.connectionState==='failed')voiceToast('Не удалось соединиться с '+((s.members[id]&&s.members[id].nick)||peerNick(id))+'. Возможно, нужен TURN-сервер.');
+  };
+  return pc;
+}
+async function voiceCall(s,id){
+  try{
+    const pc=voiceMakePc(s,id);
+    const offer=await pc.createOffer();await pc.setLocalDescription(offer);
+    voiceSend(s,id,'offer',pc.localDescription.toJSON());
+  }catch(e){console.warn('voice offer',e)}
+}
+function voiceSend(s,to,type,data){
+  if(s.left)return;
+  try{s.channel.send({type:'broadcast',event:'sig',payload:{from:chatMe(),to:to,type:type,data:data}})}catch(e){}
+}
+async function voiceSignal(s,p){
+  const me=chatMe();
+  if(!p||p.to!==me||s.left||vc!==s||!p.from)return;
+  if(s.kind==='dm'&&p.from!==s.peerId)return;
+  const id=p.from;
+  try{
+    if(p.type==='offer'){
+      voiceDrop(s,id,true);
+      const pc=voiceMakePc(s,id);
+      await pc.setRemoteDescription(p.data);await voiceFlush(s,id);
+      const ans=await pc.createAnswer();await pc.setLocalDescription(ans);
+      voiceSend(s,id,'answer',pc.localDescription.toJSON());
+    }else if(p.type==='answer'){
+      const pc=s.pcs[id];if(!pc)return;
+      await pc.setRemoteDescription(p.data);await voiceFlush(s,id);
+    }else if(p.type==='ice'){
+      const pc=s.pcs[id];
+      if(pc&&pc.remoteDescription)await pc.addIceCandidate(p.data);
+      else{(s.pend[id]=s.pend[id]||[]).push(p.data)}
+    }
+  }catch(e){console.warn('voice signal',e)}
+}
+async function voiceFlush(s,id){
+  const pc=s.pcs[id],q=s.pend[id]||[];s.pend[id]=[];
+  for(let i=0;i<q.length;i++){try{await pc.addIceCandidate(q[i])}catch(e){}}
+}
+function voiceDrop(s,id,keepPending){
+  const pc=s.pcs[id];if(pc){try{pc.close()}catch(e){}}
+  delete s.pcs[id];delete s.conn[id];delete s.an[id];delete s.speaking[id];
+  if(!keepPending)delete s.pend[id];
+  const a=s.audios[id];if(a){a.srcObject=null;a.remove();delete s.audios[id]}
+}
+function voiceAnalyser(s,id,stream){
+  if(!s.ctx)return;
+  try{
+    const src=s.ctx.createMediaStreamSource(stream),an=s.ctx.createAnalyser();an.fftSize=512;src.connect(an);
+    s.an[id]={an:an,buf:new Uint8Array(an.fftSize)};
+  }catch(e){}
+}
+function voiceTick(s){
+  if(s.left||vc!==s)return;
+  const me=chatMe();
+  Object.keys(s.an).forEach(id=>{
+    const o=s.an[id];o.an.getByteTimeDomainData(o.buf);
+    let mx=0;for(let i=0;i<o.buf.length;i++){const d=Math.abs(o.buf[i]-128);if(d>mx)mx=d}
+    const sp=mx>10&&(id!==me||!s.muted);
+    if(sp!==!!s.speaking[id]){s.speaking[id]=sp;const el=document.querySelector('#voiceDock [data-vid="'+id+'"]');if(el)el.classList.toggle('speak',sp)}
+  });
+}
+function voiceToggleMute(){
+  const s=vc;if(!s)return;
+  s.muted=!s.muted;s.stream.getAudioTracks().forEach(t=>{t.enabled=!s.muted});
+  s.channel.track({nick:nick,muted:s.muted,ts:s.ts});renderVoice();
+}
+function voiceToggleDeaf(){
+  const s=vc;if(!s)return;
+  s.deaf=!s.deaf;Object.keys(s.audios).forEach(id=>{s.audios[id].muted=s.deaf});renderVoice();
+}
+function renderVoice(){
+  const dock=$('voiceDock'),btn=$('voiceJoinBtn');
+  if(btn){btn.disabled=!chatReady||!!chatSetupErr;btn.textContent=vc&&vc.kind==='global'?'🚪 Выйти из голосовой комнаты':'🎙️ Голосовая комната'}
+  if(!dock)return;
+  if(!vc){dock.classList.add('hidden');dock.innerHTML='';return}
+  const s=vc,me=chatMe(),ids=Object.keys(s.members);
+  if(ids.indexOf(me)<0)ids.unshift(me);
+  const cap=s.kind==='dm'?2:VOICE_MAX;
+  const title=s.kind==='global'?'🎙️ Голосовая комната':'📞 Звонок · '+esc(peerNick(s.peerId));
+  const chips=ids.map(id=>{
+    const m=s.members[id]||{nick:nick,muted:s.muted},nm=id===me?nick:(m.nick||peerNick(id));
+    const c=s.conn[id],st=id===me?'':(c==='connected'?'':(c==='failed'?' ⚠':' ⏳'));
+    return `<div class="vchip ${s.speaking[id]?'speak':''}" data-vid="${esc(id)}"><span class="vav">${esc((nm||'?').charAt(0).toUpperCase())}</span><span class="vn">${esc(nm)}${id===me?' (ты)':''}</span>${(id===me?s.muted:m.muted)?'🔇':''}${st}</div>`;
+  }).join('');
+  const wait=s.kind==='dm'&&!s.members[s.peerId]?'<div class="vd-wait">Ждём ответа…</div>':'';
+  dock.classList.remove('hidden');
+  dock.innerHTML=`<div class="vd-title"><span>${title}</span><small>${ids.length}/${cap}</small></div><div class="vd-list">${chips}${wait}</div><div class="vd-ctl"><button id="vMute" type="button" class="${s.muted?'off':''}">${s.muted?'🔇 Микрофон выкл':'🎤 Микрофон'}</button><button id="vDeaf" type="button" class="${s.deaf?'off':''}">${s.deaf?'🔈 Звук выкл':'🔊 Звук'}</button><button id="vLeave" type="button" class="vd-leave" title="Выйти">🚪</button></div>`;
+  $('vMute').onclick=voiceToggleMute;$('vDeaf').onclick=voiceToggleDeaf;$('vLeave').onclick=voiceLeave;
+}
+
+// ----- Личные звонки -----
+async function sendInbox(peerId,event,payload){
+  if(!cloud||!peerId)return;
+  const ch=cloud.channel('voice-inbox:'+peerId,{config:{broadcast:{self:false}}});
+  await new Promise(res=>{let done=false;const f=()=>{if(!done){done=true;res()}};ch.subscribe(st=>{if(st==='SUBSCRIBED'||st==='CHANNEL_ERROR'||st==='TIMED_OUT')f()});setTimeout(f,4000)});
+  try{await ch.send({type:'broadcast',event:event,payload:payload})}catch(e){}
+  setTimeout(()=>{try{cloud.removeChannel(ch)}catch(e){}},400);
+}
+async function voiceCallUser(peerId){
+  if(!peerId||peerId==='global')return;
+  if(vc&&vc.peerId===peerId)return;
+  const room=dmRoom(chatMe(),peerId);
+  if(!await voiceJoin(room,'dm',peerId))return;
+  voiceToast('Звоним '+peerNick(peerId)+'…');
+  sendInbox(peerId,'ring',{from:chatMe(),nick:nick,room:room});
+  clearTimeout(ringTimer);
+  ringTimer=setTimeout(()=>{if(vc&&vc.kind==='dm'&&vc.peerId===peerId&&!vc.members[peerId]){voiceLeave();voiceToast(peerNick(peerId)+' не ответил.')}},35000);
+}
+function voiceInboxStart(){
+  if(vcInbox||!cloud||!currentUser)return;
+  vcInbox=cloud.channel('voice-inbox:'+chatMe(),{config:{broadcast:{self:false}}})
+    .on('broadcast',{event:'ring'},m=>onRing(m.payload))
+    .on('broadcast',{event:'cancel'},m=>{const p=m.payload;if(incomingCall&&p&&incomingCall.from===p.from)clearIncoming()})
+    .on('broadcast',{event:'decline'},m=>{const p=m.payload;if(vc&&vc.kind==='dm'&&p&&vc.peerId===p.from){const n=peerNick(p.from);voiceLeave();voiceToast(p.busy?n+' сейчас занят(а).':n+' отклонил(а) звонок.')}})
+    .subscribe();
+}
+function voiceInboxStop(){
+  if(vcInbox&&cloud){try{cloud.removeChannel(vcInbox)}catch(e){}}
+  vcInbox=null;clearIncoming();
+}
+function onRing(p){
+  const me=chatMe();
+  if(!p||!p.from||p.from===me||p.room!==dmRoom(me,p.from))return;
+  if(vc){sendInbox(p.from,'decline',{from:me,busy:true});return}
+  if(incomingCall)return;
+  incomingCall={from:p.from,room:p.room};
+  const nm=String(p.nick||peerNick(p.from)).slice(0,20),el=$('callBanner');
+  el.innerHTML=`<span>📞 <b>${esc(nm)}</b> звонит тебе</span><button class="primary" id="callAccept" type="button">ПРИНЯТЬ</button><button class="decline" id="callDecline" type="button">ОТКЛОНИТЬ</button>`;
+  el.classList.remove('hidden');
+  $('callAccept').onclick=()=>{const c=incomingCall;clearIncoming();if(c)voiceJoin(c.room,'dm',c.from)};
+  $('callDecline').onclick=()=>{const c=incomingCall;clearIncoming();if(c)sendInbox(c.from,'decline',{from:me})};
+  clearTimeout(incomingTimer);incomingTimer=setTimeout(clearIncoming,35000);
+}
+function clearIncoming(){
+  incomingCall=null;clearTimeout(incomingTimer);
+  const el=$('callBanner');if(el){el.classList.add('hidden');el.innerHTML=''}
+}
+$('voiceJoinBtn').onclick=()=>{if(vc&&vc.kind==='global')voiceLeave();else voiceJoin('global','global')};
+window.addEventListener('pagehide',()=>{if(vc)voiceLeave()});
+
+(function initChatUI(){
+  const pop=$('emojiPop'),input=$('chatInput');
+  pop.innerHTML=KAOMOJI.map((k,i)=>`<button type="button" data-k="${i}">${esc(k)}</button>`).join('');
+  pop.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{
+    const k=KAOMOJI[+b.dataset.k],a=input.selectionStart==null?input.value.length:input.selectionStart,e=input.selectionEnd==null?a:input.selectionEnd;
+    input.value=(input.value.slice(0,a)+k+input.value.slice(e)).slice(0,500);
+    const pos=Math.min(500,a+k.length);input.focus();try{input.setSelectionRange(pos,pos)}catch(_){}
+  });
+  $('chatEmoji').onclick=()=>pop.classList.toggle('hidden');
+  $('chatSend').onclick=sendChat;
+  input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat()}});
+  input.addEventListener('paste',e=>{const f=e.clipboardData&&e.clipboardData.files&&e.clipboardData.files[0];if(f&&/^image\//.test(f.type)){e.preventDefault();chatPickImage(f)}});
+  $('chatFile').onchange=e=>{chatPickImage(e.target.files[0]);e.target.value=''};
+  $('chatSearch').oninput=renderChatSide;
+  document.addEventListener('click',e=>{if(!pop.classList.contains('hidden')&&!pop.contains(e.target)&&e.target!==$('chatEmoji'))pop.classList.add('hidden')});
+  renderChat();
+})();
+
+
+// ===================== ТАБЛИЦА ЛИДЕРОВ (Supabase) =====================
+// Каждый игрок сам обновляет свою строку в таблице leaderboard (см. leaderboard_setup.sql).
+const LB_TABS=[
+  {k:'balance',icon:'💰',name:'Баланс',f:v=>fmt(v)+' CR'},
+  {k:'inv_value',icon:'💎',name:'Инвентарь',f:v=>fmt(v)+' CR'},
+  {k:'opened',icon:'📦',name:'Кейсы',f:v=>fmt(v)+' шт.'},
+  {k:'xp',icon:'⭐',name:'Уровень',f:v=>fmt(v)+' XP'},
+  {k:'best_price',icon:'🔥',name:'Лучший дроп',f:v=>fmt(v)+' CR'},
+  {k:'bet_correct',icon:'🎯',name:'Угадано ставок',f:v=>fmt(v||0)+' шт.'},
+  {k:'bet_acc',icon:'📊',name:'Точность ставок',f:v=>((v||0)/10).toFixed(1)+'%'}
+];
+let lbBetOff=false;const LB_BET_K=['bet_correct','bet_total','bet_acc'];
+let lbTab='balance',lbRows=[],lbMyRank=null,lbLoaded=false,lbErrMsg='',lbPushErr=false,lbLastKey='',lbLastAt=0,lbTimer=null,lbPoll=null;
+function lbStats(){
+  let sum=0,best=0,bestName='';
+  items.forEach(x=>{const v=(x&&x.s&&Number(x.s[2]))||0;sum+=v;if(v>best){best=v;bestName=String(x.s[0]||'')}});
+  const n=v=>Number.isFinite(v)?Math.max(0,Math.floor(v)):0;
+  return {nick:String(nick||'PLAYER').slice(0,20),balance:n(balance),opened:n(opened),xp:n(xp),level:Math.floor(n(xp)/500)+1,inv_value:n(sum),inv_count:items.length,best_price:n(best),best_name:bestName.slice(0,60),premium:!!premium,bet_correct:betStats.correct,bet_total:betStats.total,bet_acc:betStats.total?Math.round(betStats.correct/betStats.total*1000):0};
+}
+async function lbPush(force){
+  if(!cloud||!currentUser||loadingCloud||lbPushErr)return;
+  const row=lbStats();if(lbBetOff)LB_BET_K.forEach(k=>delete row[k]);const key=JSON.stringify(row);
+  if(!force){
+    if(key===lbLastKey)return;
+    const wait=15000-(Date.now()-lbLastAt);
+    if(wait>0){if(!lbTimer)lbTimer=setTimeout(()=>{lbTimer=null;lbPush()},wait);return}
+  }
+  lbLastAt=Date.now();lbLastKey=key;
+  row.user_id=currentUser.id;row.updated_at=new Date().toISOString();
+  let {error}=await cloud.from('leaderboard').upsert(row,{onConflict:'user_id'});
+  if(error&&/bet_/.test(String(error.message||''))){lbBetOff=true;LB_BET_K.forEach(k=>delete row[k]);({error}=await cloud.from('leaderboard').upsert(row,{onConflict:'user_id'}))}
+  if(error){lbPushErr=/does not exist|schema cache|relation/i.test(String(error.message||''));lbLastKey='';console.warn('SKINZONE leaderboard:',error)}
+}
+function lbReset(){
+  clearTimeout(lbTimer);lbTimer=null;clearInterval(lbPoll);lbPoll=null;
+  lbRows=[];lbMyRank=null;lbLoaded=false;lbErrMsg='';lbPushErr=false;lbLastKey='';
+  renderLeaders();
+}
+async function loadLeaders(silent){
+  if(!cloud||!currentUser){renderLeaders();return}
+  if(!silent){lbErrMsg='';$('lbNote').textContent='Загрузка…'}
+  await lbPush(true);
+  const col=lbTab,mine=lbStats();
+  const isBet=col.startsWith('bet_'),minBets=col==='bet_acc'?10:1;
+  let q=cloud.from('leaderboard').select('*');if(isBet)q=q.gte('bet_total',minBets);
+  const r=await q.order(col,{ascending:false}).order('updated_at',{ascending:true}).limit(50);
+  if(r.error){
+    lbErrMsg=isBet?'Рейтинг ставок ещё не включён: выполни файл bets_leaderboard.sql в Supabase (SQL Editor).':/does not exist|schema cache|relation/i.test(String(r.error.message||''))?'Таблица лидеров ещё не настроена: запусти leaderboard_setup.sql в Supabase (SQL Editor).':'Ошибка загрузки: '+r.error.message;
+    lbLoaded=false;renderLeaders();return;
+  }
+  lbRows=r.data;lbLoaded=true;lbErrMsg='';
+  const idx=lbRows.findIndex(x=>x.user_id===currentUser.id);
+  if(idx>=0)lbMyRank=idx+1;
+  else{
+    if(isBet&&mine.bet_total<minBets)lbMyRank=null;
+    else{let cq=cloud.from('leaderboard').select('user_id',{count:'exact',head:true}).gt(col,mine[col]);if(isBet)cq=cq.gte('bet_total',minBets);const c=await cq;lbMyRank=c.error?null:(c.count||0)+1}
+  }
+  renderLeaders();
+  if(!lbPoll)lbPoll=setInterval(()=>{if(!$('page-leaders').classList.contains('hidden')&&!document.hidden)loadLeaders(true)},60000);
+}
+function renderLeaders(){
+  const tabs=$('lbTabs');if(!tabs)return;
+  tabs.innerHTML=LB_TABS.map(t=>`<button class="choice ${t.k===lbTab?'active':''}" data-lbtab="${t.k}" type="button">${t.icon} ${t.name}</button>`).join('');
+  tabs.querySelectorAll('[data-lbtab]').forEach(b=>b.onclick=()=>{lbTab=b.dataset.lbtab;lbLoaded=false;lbRows=[];renderLeaders();loadLeaders()});
+  const tab=LB_TABS.find(t=>t.k===lbTab),me=$('lbMe'),list=$('lbList'),note=$('lbNote');
+  if(!cloud||!currentUser){
+    me.classList.add('hidden');note.textContent='';
+    list.innerHTML='<div class="lb-empty">Войди в аккаунт, чтобы увидеть таблицу лидеров и попасть в неё. В гостевом режиме она недоступна.</div>';return;
+  }
+  if(lbErrMsg){me.classList.add('hidden');note.textContent='';list.innerHTML=`<div class="lb-empty">${esc(lbErrMsg)}</div>`;return}
+  if(!lbLoaded){me.classList.add('hidden');list.innerHTML='';return}
+  const st=lbStats();
+  me.classList.remove('hidden');
+  me.innerHTML=`<div><div class="tag">ТВОЁ МЕСТО · ${tab.name.toUpperCase()}</div><b>${lbMyRank?'#'+lbMyRank:'—'}</b></div><div style="text-align:right"><div class="muted" style="font-size:11px">ТВОЙ РЕЗУЛЬТАТ</div><div class="lb-val">${lbTab==='bet_acc'&&st.bet_total<10?'нужно ≥10 ставок':tab.f(st[tab.k])}</div></div>`;
+  const medals=['🥇','🥈','🥉'];
+  list.innerHTML=lbRows.length?lbRows.map((r,i)=>{
+    const mineRow=r.user_id===currentUser.id;
+    const sub=lbTab==='best_price'&&r.best_name?esc(r.best_name):lbTab.startsWith('bet_')?'🎯 Угадано '+fmt(r.bet_correct||0)+' из '+fmt(r.bet_total||0)+' ставок':'Ур. '+r.level+' · 📦 '+fmt(r.opened);
+    return `<div data-uid="${esc(r.user_id)}" style="cursor:pointer" class="lb-row ${mineRow?'me':''} ${i<3?'top'+(i+1):''}"><div class="lb-rank">${i<3?medals[i]:i+1}</div><div style="min-width:0"><div class="lb-name">${r.premium?'💎 ':''}${esc(r.nick)}${ownBadge(r.user_id)}${mineRow?' (ты)':''}</div><div class="lb-sub">${sub}</div></div><div class="lb-val">${tab.f(r[tab.k])}</div></div>`;
+  }).join(''):'<div class="lb-empty">Пока никого нет. Ты можешь стать первым!</div>';
+  note.textContent='Таблица обновляется автоматически раз в минуту. Все кредиты и предметы виртуальные.';
+}
+$('lbRefresh').onclick=()=>loadLeaders();
+renderLeaders();
+
+// Major Pick'Em — бесплатные фанатские прогнозы без ставок и денежных наград.
+const pickTeams=['FUT Esports','FlyQuest','The MongolZ','Lynn Vision','Astralis','Imperial Esports','Nemiga Gaming','Ninjas in Pyjamas','G2 Esports','Team Liquid','THE ONE (1win)','Eternal Fire','Natus Vincere','PARIVISION','MIBR','100 Thieves'];
+let pickState=(()=>{try{return JSON.parse(localStorage.getItem('skinzone_major_pickem_s2')||'null')||{advance:[],threeZero:'',zeroThree:'',saved:false}}catch(e){return {advance:[],threeZero:'',zeroThree:'',saved:false}}})();
+let pickemRewardClaimed=(()=>{try{return localStorage.getItem('skinzone_pickem_reward_s2')==='yes'}catch(e){return false}})();
+function grantPickemReward(){
+  if(pickemRewardClaimed)return false;
+  pickemRewardClaimed=true;
+  balance+=3000;
+  xp+=250;
+  try{localStorage.setItem('skinzone_pickem_reward_s2','yes')}catch(e){}
+  try{localStorage.setItem('skinzone_decoration_unlocked_pickem','yes')}catch(e){}
+  update();
+  return true;
+}
+function renderPickem(){
+  const host=$('pickAdvanceTeams');
+  if(!host)return;
+  host.innerHTML=pickTeams.map((team,i)=>`<label class="pick-team ${pickState.advance.includes(team)?'selected':''}"><input type="checkbox" data-pick-team="${i}" ${pickState.advance.includes(team)?'checked':''}><span>${team}</span></label>`).join('');
+  host.querySelectorAll('[data-pick-team]').forEach(input=>input.onchange=()=>{
+    const team=pickTeams[+input.dataset.pickTeam];
+    if(input.checked){
+      if(pickState.advance.length>=7){input.checked=false;$('pickValidation').textContent='Можно выбрать только 7 команд.';return}
+      pickState.advance.push(team);
+    }else pickState.advance=pickState.advance.filter(x=>x!==team);
+    renderPickem();
+  });
+  ['pickThreeZero','pickZeroThree'].forEach((id,idx)=>{
+    const selected=idx===0?pickState.threeZero:pickState.zeroThree;
+    $(id).innerHTML='<option value="">Выбери команду</option>'+pickTeams.map(t=>`<option value="${t.replace(/"/g,'&quot;')}" ${selected===t?'selected':''}>${t}</option>`).join('');
+    $(id).onchange=()=>{if(idx===0)pickState.threeZero=$(id).value;else pickState.zeroThree=$(id).value;scheduleSave();renderPickStats()};
+  });
+  renderPickStats();
+}
+function renderPickStats(){
+  $('pickAdvanceCount').textContent=pickState.advance.length+' / 7';
+  $('pickPerfectStatus').textContent=pickState.threeZero?'Выбран':'Не выбран';
+  $('pickElimStatus').textContent=pickState.zeroThree?'Выбран':'Не выбран';
+  $('pickLeaderboard').innerHTML=`<tr><td>${nick}</td><td>${pickState.saved?'Сохранён':'Не сохранён'}</td><td>Ожидает итогов</td></tr>`;
+  $('pickValidation').textContent=pickState.saved?'Прогноз сохранён на этом устройстве. Его можно изменить до завершения этапа.':'Выбери 7 команд и заполни оба дополнительных прогноза.';
+}
+function savePickem(){
+  if(pickState.advance.length!==7){$('pickValidation').textContent='Нужно выбрать ровно 7 команд.';return}
+  if(!pickState.threeZero||!pickState.zeroThree){$('pickValidation').textContent='Выбери команды для прогнозов 3–0 и 0–3.';return}
+  if(pickState.threeZero===pickState.zeroThree){$('pickValidation').textContent='Команды 3–0 и 0–3 должны быть разными.';return}
+  if(!pickState.advance.includes(pickState.threeZero)){$('pickValidation').textContent='Команда 3–0 должна быть среди 7 выбранных на выход в Stage 3.';return}
+  pickState.saved=true;
+  try{localStorage.setItem('skinzone_major_pickem_s2',JSON.stringify(pickState))}catch(e){$('pickValidation').textContent='Браузер не разрешил сохранить прогноз.';return}
+  const gotReward=grantPickemReward();
+  renderPickStats();
+  scheduleSave();$('pickValidation').textContent=gotReward?'Прогноз сохранён! Бонус: +3 000 CR, +250 XP и эксклюзивное украшение 🏆 Трофей.':'Прогноз обновлён! Бонус за участие уже получен.';
+
+}
+function resetPickem(){
+  pickState={advance:[],threeZero:'',zeroThree:'',saved:false};scheduleSave();
+  try{localStorage.removeItem('skinzone_major_pickem_s2')}catch(e){}
+  renderPickem();
+}
+$('savePickem').onclick=savePickem;
+$('resetPickem').onclick=resetPickem;
+renderPickem();
+
+// ===== Турниры и ставки =====
+const BT_R={'Natus Vincere':1850,'G2 Esports':1800,'The MongolZ':1780,'Team Liquid':1700,'PARIVISION':1760,'Astralis':1650,'FlyQuest':1600,'FUT Esports':1620,'Vitality':1950,'Falcons':1880,'Spirit':1850,'MOUZ':1840,'FaZe':1760,'FURIA':1790,'Aurora':1740,'Heroic':1680,'100 Thieves':1520,'MIBR':1560,'Lynn Vision':1580,'Imperial':1560,'Nemiga':1540,'Eternal Fire':1600,'THE ONE':1530,'Ninjas in Pyjamas':1620,'Fnatic':1580,'ENCE':1560,'GamerLegion':1570,'Monte':1590,'BIG':1540,'3DMAX':1530,'Virtus.pro':1620,'BetBoom Team':1560,'Complexity':1500,'Cloud9':1520,'paiN Gaming':1510,'9z Team':1490,'Fluxo':1470,'TYLOO':1480,'Rare Atom':1450,'Wildcard':1500,'Legacy':1690,'B8':1610,'Passion UA':1620,'Gentle Mates':1590,'Metizport':1580,'SAW':1570};
+const BT=[
+ {n:'PGL Major Singapore · Playoffs',e:'🏆',tier:'Tier-1',teams:['Natus Vincere','G2 Esports','The MongolZ','Team Liquid','PARIVISION','Astralis','FlyQuest','FUT Esports']},
+ {n:'Elite Series · Топ-8',e:'🔥',tier:'Tier-1',teams:['Vitality','Falcons','Spirit','MOUZ','FaZe','FURIA','Aurora','Heroic']},
+ {n:'Challenger Cup · Андердоги',e:'⚔️',tier:'Tier-2',teams:['100 Thieves','MIBR','Lynn Vision','Imperial','Nemiga','Eternal Fire','THE ONE','Ninjas in Pyjamas']},
+ {n:'IEM Cologne · Playoffs',e:'🇩🇪',tier:'Tier-1',teams:['Vitality','MOUZ','Spirit','G2 Esports','FaZe','Natus Vincere','Legacy','Heroic']},
+ {n:'BLAST Premier · Финалы',e:'💥',tier:'Tier-1',teams:['Falcons','FURIA','The MongolZ','Aurora','Team Liquid','PARIVISION','Virtus.pro','Imperial']},
+ {n:'ESL Pro League · Playoffs',e:'🏟️',tier:'Tier-1',teams:['Vitality','Spirit','Falcons','MOUZ','Natus Vincere','B8','Passion UA','Astralis']},
+ {n:'Гиганты vs Новая кровь',e:'🥊',tier:'Tier-1',teams:['Vitality','Falcons','Spirit','Natus Vincere','Legacy','B8','Gentle Mates','Metizport']},
+ {n:'Tier-2 Open · Европа',e:'🇪🇺',tier:'Tier-2',teams:['Fnatic','ENCE','GamerLegion','Monte','BIG','3DMAX','Virtus.pro','BetBoom Team']},
+ {n:'Tier-2 Cup · Америка и Азия',e:'🌎',tier:'Tier-2',teams:['Complexity','Cloud9','paiN Gaming','9z Team','Fluxo','TYLOO','Rare Atom','Wildcard']}
+];
+const BT_RN=['Четвертьфинал','Полуфинал','Финал'];
+let bt=null,btTier=1;
+const btSleep=ms=>new Promise(r=>setTimeout(r,ms));
+const btPm=(a,b)=>1/(1+Math.pow(10,(BT_R[b]-BT_R[a])/400));
+const btOdds=(a,b)=>{const p=btPm(a,b),s=p*p*(3-2*p);return Math.max(1.05,Math.round(0.93/s*100)/100)};
+function btStart(i){
+  const t=BT[i],teams=t.teams.slice().sort(()=>Math.random()-.5);
+  bt={t,teams,round:0,hist:[],bets:{},profit:0,done:false,busy:false,msg:'',champ:''};
+  btRender();
+}
+function btTotal(){return Object.values(bt.bets).reduce((s,b)=>s+(b.t!=null?(b.s||0):0),0)}
+function btRender(){
+  const L=$('btList'),G=$('btGame');if(!L)return;
+  if(!bt){
+    G.classList.add('hidden');L.classList.remove('hidden');
+    const TB=$('btTabs');TB.classList.remove('hidden');
+    TB.innerHTML=[1,2].map(n=>`<button class="choice ${btTier===n?'active':''}" data-bttier="${n}" type="button">${n===1?'🥇':'🥈'} Тир-${n} · ${BT.filter(t=>t.tier==='Tier-'+n).length}</button>`).join('');
+    TB.querySelectorAll('[data-bttier]').forEach(b=>b.onclick=()=>{btTier=+b.dataset.bttier;btRender()});
+    L.innerHTML=BT.map((t,i)=>({t,i})).filter(x=>x.t.tier==='Tier-'+btTier).map(({t,i})=>`<div class="case"><div class="case-art">${t.e}</div><h3>${t.n}</h3><p><b style="color:#e8a4ff">${t.tier}</b> · ${t.teams.length} команд · BO3 · плей-офф</p><button class="primary full" data-bt="${i}">ВЫБРАТЬ ТУРНИР</button></div>`).join('');
+    L.querySelectorAll('[data-bt]').forEach(b=>b.onclick=()=>btStart(+b.dataset.bt));return;
+  }
+  L.classList.add('hidden');$('btTabs').classList.add('hidden');G.classList.remove('hidden');
+  const pc=bt.profit>0?'bt-pos':bt.profit<0?'bt-neg':'';
+  let h=`<div class="box" style="margin-bottom:12px"><div class="heading" style="margin:0"><div><h2 style="font-size:17px;margin:0">${bt.t.e} ${bt.t.n}</h2><p>${bt.done?'Турнир завершён':BT_RN[bt.round]+' · в игре '+bt.teams.length+' команд'}</p></div><button class="decoration-btn" id="btBack">← К ТУРНИРАМ</button></div><div class="pick-board" style="margin-top:12px"><div class="pick-stat"><small class="muted">ПРОФИТ ТУРНИРА</small><b class="${pc}">${bt.profit>0?'+':bt.profit<0?'−':''}${fmt(Math.abs(bt.profit))} CR</b></div><div class="pick-stat"><small class="muted">РАУНД</small><b>${bt.done?'Финиш':bt.round+1+' / 3'}</b></div><div class="pick-stat"><small class="muted">ЧЕМПИОН</small><b>${bt.champ?'🏆 '+bt.champ:'—'}</b></div></div></div>`;
+  bt.hist.forEach(r=>{
+    h+=`<div class="box" style="margin-bottom:12px"><span class="tag">${r.name.toUpperCase()} · РЕЗУЛЬТАТЫ</span>`+r.m.map(m=>{
+      const res=!m.s?'<em class="muted">без ставки</em>':m.pay?`<em class="bt-pos">+${fmt(m.pay-m.s)} CR</em>`:`<em class="bt-neg">−${fmt(m.s)} CR</em>`;
+      return `<div class="bt-row"><span class="${m.w===m.a?'bt-w':''}">${m.a}</span><b>${m.sa}:${m.sb}</b><span class="${m.w===m.b?'bt-w':''}">${m.b}</span>${res}</div>`}).join('')+`</div>`;
+  });
+  if(bt.busy)h+=`<div class="box bt-live">⏳ МАТЧИ ИДУТ…</div>`;
+  else if(bt.done)h+=`<div class="result"><div class="big">🏆</div><h2>${bt.champ} — чемпион!</h2><p class="${pc}" style="font-weight:800">Итог по ставкам: ${bt.profit>0?'+':bt.profit<0?'−':''}${fmt(Math.abs(bt.profit))} CR</p><button class="primary" id="btBack2">ВЫБРАТЬ ДРУГОЙ ТУРНИР</button></div>`;
+  else{
+    h+=`<div class="pick-grid">`;
+    for(let i=0;i<bt.teams.length;i+=2){
+      const k=i/2,a=bt.teams[i],b=bt.teams[i+1],bet=bt.bets[k]||(bt.bets[k]={t:null,s:500});
+      h+=`<div class="box"><div class="pick-grid">`+[a,b].map((x,n)=>`<button class="pick-team ${bet.t===n?'selected':''}" data-m="${k}" data-t="${n}"><span>${x}</span><b class="bt-odd">x${btOdds(x,n?a:b).toFixed(2)}</b></button>`).join('')+`</div><input class="input" type="number" min="0" step="100" data-stake="${k}" value="${bet.s}" placeholder="Ставка, CR"></div>`;
+    }
+    h+=`</div><div class="box" style="margin-top:12px"><p class="muted" style="margin:0 0 8px">Общая ставка: <b id="btTot" style="color:white">${fmt(btTotal())} CR</b> · Выбери победителя и размер ставки в нужных матчах.</p><p class="bt-neg" id="btMsg" style="font-size:12px;margin:0 0 8px">${bt.msg}</p><button class="primary full" id="btSim">▶ СИМУЛИРОВАТЬ РАУНД</button></div>`;
+  }
+  G.innerHTML=h;
+}
+async function btSimRound(){
+  if(bt.busy||bt.done)return;
+  const pairs=[];for(let i=0;i<bt.teams.length;i+=2)pairs.push([bt.teams[i],bt.teams[i+1]]);
+  let tot=0;
+  for(let k=0;k<pairs.length;k++){const b=bt.bets[k];if(b&&b.t!=null){if(!(b.s>=1)){bt.msg='Укажи ставку (от 1 CR) в каждом выбранном матче.';return btRender()}tot+=b.s}}
+  if(tot>balance){bt.msg='Недостаточно кредитов: нужно '+fmt(tot)+' CR.';return btRender()}
+  bt.msg='';bt.busy=true;balance-=tot;bt.profit-=tot;update();
+  const r={name:BT_RN[bt.round],m:[]},win=[];bt.hist.push(r);btRender();
+  for(let k=0;k<pairs.length;k++){
+    const [a,b]=pairs[k],p=btPm(a,b);let sa=0,sb=0;
+    while(sa<2&&sb<2){Math.random()<p?sa++:sb++}
+    const w=sa>sb?a:b,bet=bt.bets[k],s=bet&&bet.t!=null?bet.s:0,pick=s?pairs[k][bet.t]:null;
+    const hit=!!s&&pick===w,pay=hit?Math.floor(s*btOdds(pick,pick===a?b:a)):0;
+    if(s){betStats.total++;if(hit)betStats.correct++}
+    balance+=pay;bt.profit+=pay;win.push(w);
+    await btSleep(900);r.m.push({a,b,sa,sb,w,s,pay});update();btRender();
+  }
+  bt.teams=win;bt.round++;bt.bets={};bt.busy=false;
+  if(win.length===1){bt.done=true;bt.champ=win[0];xp+=50}
+  update();scheduleSave();btRender();
+}
+(function(){
+  const G=$('btGame');
+  G.onclick=e=>{
+    if(!bt)return;
+    if(e.target.closest('#btBack,#btBack2')){if(!bt.busy){bt=null;btRender()}return}
+    if(e.target.closest('#btSim')){btSimRound();return}
+    const m=e.target.closest('[data-m]');
+    if(m&&!bt.busy){const k=+m.dataset.m,t=+m.dataset.t,b=bt.bets[k];b.t=b.t===t?null:t;bt.msg='';btRender()}
+  };
+  G.oninput=e=>{const i=e.target.closest('[data-stake]');if(!i||!bt)return;bt.bets[+i.dataset.stake].s=Math.floor(+i.value)||0;const t=$('btTot');if(t)t.textContent=fmt(btTotal())+' CR'};
+  document.querySelector('[data-page="bets"]').addEventListener('click',()=>btRender());
+  btRender();
+})();
+
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x===b));['cases','roulette','upgrade','inventory','market','chat','leaders','quests','profile','premium','pickem','bets','friends','clans','owner'].forEach(p=>$('page-'+p).classList.toggle('hidden',p!==b.dataset.page));update();if(b.dataset.page==='market')loadMarket();if(b.dataset.page==='chat')chatOpen();if(b.dataset.page==='leaders')loadLeaders();if(b.dataset.page==='friends')loadFriends();if(b.dataset.page==='clans')loadClans();if(b.dataset.page==='owner')renderOwner()});
+$('open').onclick=openCase;$('closeDrop').onclick=()=>$('drop').classList.add('hidden');$('tryUpgrade').onclick=upgrade;$('sellAll').onclick=sellAllSkins;
+$('buyPremium').onclick=()=>{if(premium)return;if(balance<100000){$('premiumStatus').textContent='Недостаточно кредитов. Нужно 100 000 CR.';return}balance-=100000;premium=true;try{localStorage.setItem('skinzone_premium','yes')}catch(e){}xp+=100;$('premiumStatus').textContent='ПОЗДРАВЛЯЕМ! SKINZONE PREMIUM АКТИВИРОВАН НАВСЕГДА!';update()};
+document.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{choice=b.dataset.choice;document.querySelectorAll('[data-choice]').forEach(x=>x.classList.toggle('active',x===b))});
+$('spin').onclick=()=>{if(balance<100){$('rouletteStatus').textContent='Недостаточно кредитов';return}balance-=100;$('spin').disabled=true;$('wheel').textContent='🔴 ⚫ 🔴 ⚫ 🔴';$('rouletteStatus').textContent='Колесо вращается...';setTimeout(()=>{let result=Math.random()<.5?'red':'black',win=result===choice;if(win)balance+=200;progressQuest('spin');$('wheel').textContent=result==='red'?'🔴 RED':'⚫ BLACK';$('rouletteStatus').textContent=win?'ПОБЕДА! +100 CR':'Не повезло. Попробуй снова.';$('spin').disabled=false;update()},1100);update()};
+$('bonus').onclick=()=>{if(bonus)return;bonus=true;const gift=premium?5000:1000;balance+=gift;$('bonus').textContent='БОНУС ПОЛУЧЕН ✓';$('bonus').disabled=true;update()};
+$('saveNick').onclick=()=>{let n=$('nickInput').value.trim();if(n){nick=n.slice(0,20);update();chatSyncNick();lbPush(true)}};
+document.querySelectorAll('[data-decoration]').forEach(b=>b.onclick=()=>{
+  const requested=b.dataset.decoration;
+  if(requested==='decor-yinyang'&&!premium){$('decorationStatus').textContent='☯ Это украшение доступно только с SKINZONE PREMIUM.';return}
+  if(requested==='decor-pickem'&&!pickemRewardClaimed){$('decorationStatus').textContent='🏆 Сначала сохрани свой прогноз Pick’Em.';return}
+  decoration=requested;
+  try{localStorage.setItem('skinzone_decoration',decoration)}catch(e){}
+  $('decorationStatus').textContent=requested==='decor-yinyang'?'☯ PREMIUM-украшение активировано!':'Украшение профиля обновлено!';
+  update()
+});
+$('avatarFile').onchange=e=>{
+  const file=e.target.files&&e.target.files[0];
+  if(!file)return;
+  if(!/^image\/(png|jpeg|webp|gif)$/.test(file.type)){$('caseStatus').textContent='Выбери изображение PNG, JPG, WEBP или GIF.';e.target.value='';return}
+  if(file.size>3*1024*1024){$('caseStatus').textContent='Аватар должен быть меньше 3 МБ.';e.target.value='';return}
+  const reader=new FileReader();
+  reader.onload=()=>{
+    avatarData=String(reader.result||'');
+    try{localStorage.setItem('skinzone_avatar',avatarData)}catch(err){$('caseStatus').textContent='Не удалось сохранить аватар: возможно, изображение слишком большое.';return}
+    update();
+  };
+  reader.readAsDataURL(file);
+};
+$('removeAvatar').onclick=()=>{avatarData='';try{localStorage.removeItem('skinzone_avatar')}catch(e){}$('avatarFile').value='';update()};
+
+$('activatePromo').onclick=()=>{
+  const code=$('promoInput').value.trim().toUpperCase();
+  const promos={
+    'NEONSTART':{credits:1000,message:'Стартовый бонус: +1 000 CR'},
+    'SKINZONE2026':{credits:2500,message:'Бонус SKINZONE: +2 500 CR'},
+    'MARKET500':{credits:500,message:'Бонус маркета: +500 CR'},
+    'PURPLE2026':{credits:1500,message:'Фиолетовый бонус: +1 500 CR'},
+    'PIVNOY_ARBUZAURA':{credits:1000000,xp:1000,secretBeer:true,message:'ПИВНОЙ АРБУЗ АУРА: +1 000 000 CR, +1 000 XP и секретный предмет «Пиво От Димона» стоимостью 67 000 000 000 CR!'},
+    'PIPIDASTRPREMIUM':{credits:0,premium:true,message:'СЕКРЕТНЫЙ БОНУС: SKINZONE PREMIUM АКТИВИРОВАН БЕСПЛАТНО!'},
+    'VALERAKRASAVA445':{credits:25000,xp:500,admin:true,message:'АДМИН-ПРОМОКОД АКТИВИРОВАН: +25 000 CR и +500 XP'}
+  };
+  if(!code){$('promoStatus').textContent='Сначала введи промокод.';return}
+  const beerSkin=skins.find(s=>s[0]==='Пиво От Димона');
+  const needsSecretBeer=code==='PIVNOY_ARBUZAURA'&&beerSkin&&!items.some(item=>item.s===beerSkin);
+  if(redeemedPromos.includes(code)&&!(code==='PIPIDASTRPREMIUM'&&!premium)&&!needsSecretBeer){$('promoStatus').textContent='Этот промокод уже использован.';return}
+  const reward=promos[code];
+  if(!reward){tryOwnerCode(code);return}
+  balance+=Number(reward.credits)||0;
+  xp+=Number(reward.xp)||0;
+  if(reward.skins)reward.skins.forEach(i=>{if(skins[i])items.unshift({s:skins[i],stat:false})});
+  if(reward.secretBeer&&beerSkin&&!items.some(item=>item.s===beerSkin))items.unshift({s:beerSkin,stat:false});
+  if(reward.premium){if(premium){$('promoStatus').textContent='SKINZONE PREMIUM уже активирован.';return}premium=true;try{localStorage.setItem('skinzone_premium','yes')}catch(e){}xp+=100;}
+  if(reward.admin)adminPromo=true;
+  redeemedPromos.push(code);
+  try{localStorage.setItem('skinzone_redeemed_promos',JSON.stringify(redeemedPromos))}catch(e){}
+  $('promoInput').value='';
+  $('promoStatus').textContent=reward.message;
+  update();
+};
+renderCases();update();
+showAuth();
+(async()=>{
+  try{
+    if(!await ensureCloud())return;
+    const {data,error}=await withTimeout(cloud.auth.getSession(),10000);
+    if(error)throw error;
+    if(data.session){
+      currentUser=data.session.user;authMessage('Загружаем профиль…',false);
+      await withTimeout(loadCloudState(currentUser));
+      $('accountEmail').textContent=currentUser.email||'Аккаунт';$('accountButton').textContent='ВЫЙТИ';hideAuth();
+    }else authMessage('');
+  }catch(e){currentUser=null;authMessage(netError(e))}
+})();
+window.SKINZONE_READY=true;
+window.addEventListener('beforeunload',()=>{if(saveTimer){clearTimeout(saveTimer);persistNow()}});
+
+// ===== SOCIAL: профили, друзья, кланы =====
+const SOC_ERR=e=>{const m=String((e&&e.message)||e||'');return /does not exist|schema cache|relation/i.test(m)?'Соц-функции ещё не настроены: запусти social_setup.sql в Supabase (SQL Editor).':'Ошибка: '+m};
+const socOn=()=>!!(cloud&&currentUser),socMe=()=>currentUser&&currentUser.id;
+const CLAN_COST=5000,CLAN_MAX=20,LB_COLS='user_id,nick,level,xp,inv_value,inv_count,balance,opened,best_price,best_name,premium';
+let socP={},socFr=[],socClans=[],socMembers=[],socMsg={fr:'',cl:''};
+async function socLoadP(ids){ids=[...new Set(ids)].filter(i=>i&&!socP[i]);if(!ids.length)return;const r=await cloud.from('leaderboard').select(LB_COLS).in('user_id',ids);(r.data||[]).forEach(x=>socP[x.user_id]=x)}
+const socNick=id=>(socP[id]&&socP[id].nick)||peerNick(id);
+const dot=id=>`<span class="dot ${chatOnline.has(id)?'on':''}"></span>`;
+const ava=(id,size)=>`<span class="mini-ava" style="${size?'width:'+size+'px;height:'+size+'px;font-size:'+size*.5+'px':''}">${esc((socNick(id)||'?').charAt(0).toUpperCase())}</span>`;
+const myClanMember=()=>socMembers.find(m=>m.user_id===socMe());
+const clanById=id=>socClans.find(c=>c.id===id);
+const clanTagOf=uid=>{const m=socMembers.find(x=>x.user_id===uid),c=m&&clanById(m.clan_id);return c?`<span class="clan-tag">[${esc(c.tag)}]</span> `:''};
+function friRel(uid){const f=socFr.find(x=>x.requester===uid||x.addressee===uid);if(!f)return {state:'none'};if(f.status==='accepted')return {f,state:'friends'};return {f,state:f.requester===socMe()?'out':'in'}}
+
+// ---------- Друзья ----------
+async function loadFriends(){
+  const box=$('frBody');
+  if(!socOn()){box.innerHTML='<div class="lb-empty">Войди в аккаунт, чтобы добавлять друзей.</div>';return}
+  socBadge();
+  const me=socMe(),r=await cloud.from('friendships').select('*').or('requester.eq.'+me+',addressee.eq.'+me);
+  if(r.error){box.innerHTML=`<div class="lb-empty">${esc(SOC_ERR(r.error))}</div>`;return}
+  socFr=r.data;socBadgeSet();await socLoadP(socFr.map(f=>f.requester===me?f.addressee:f.requester));renderFriends();
+}
+function frRow(f,uid,btns){const p=socP[uid]||{};return `<div class="fr-row" data-uid="${esc(uid)}">${dot(uid)}${ava(uid)}<div class="fr-main"><div class="lb-name">${p.premium?'💎 ':''}${esc(socNick(uid))}</div><div class="lb-sub">Ур. ${p.level||1} · 📦 ${fmt(p.opened||0)}</div></div>${btns}</div>`}
+function renderFriends(){
+  const box=$('frBody'),me=socMe();let inc='',fr='',out='';
+  socFr.forEach(f=>{const uid=f.requester===me?f.addressee:f.requester;
+    if(f.status==='accepted')fr+=frRow(f,uid,`<button class="decoration-btn" data-act="msg">💬</button><button class="decoration-btn" data-act="rm" data-fid="${f.id}">✕</button>`);
+    else if(f.addressee===me)inc+=frRow(f,uid,`<button class="primary" style="padding:8px 12px" data-act="ok" data-fid="${f.id}">ПРИНЯТЬ</button><button class="decoration-btn" data-act="rm" data-fid="${f.id}">ОТКЛОНИТЬ</button>`);
+    else out+=frRow(f,uid,`<button class="decoration-btn" data-act="rm" data-fid="${f.id}">ОТМЕНИТЬ</button>`)});
+  const sec=(t,h,e)=>`<h3 class="fr-h">${t}</h3>${h||`<div class="muted" style="font-size:12px">${e}</div>`}`;
+  box.innerHTML=(inc?sec('📨 ЗАЯВКИ В ДРУЗЬЯ',inc):'')+sec('👥 МОИ ДРУЗЬЯ · '+socFr.filter(f=>f.status==='accepted').length,fr,'Пока никого. Найди игрока по нику выше или открой профиль из таблицы лидеров.')+(out?sec('📤 ИСХОДЯЩИЕ',out):'');
+  $('frMsg').textContent=socMsg.fr;
+}
+async function friendAction(act,uid,fid){
+  const me=socMe();let r;socMsg.fr='';
+  if(act==='add'){const rel=friRel(uid);r=rel.state==='in'?await cloud.from('friendships').update({status:'accepted'}).eq('id',rel.f.id):await cloud.from('friendships').insert({requester:me,addressee:uid,status:'pending'})}
+  else if(act==='ok')r=await cloud.from('friendships').update({status:'accepted'}).eq('id',fid);
+  else if(act==='rm')r=await cloud.from('friendships').delete().eq('id',fid);
+  if(r&&r.error)socMsg.fr=SOC_ERR(r.error);
+  await loadFriends();if(!$('plModal').classList.contains('hidden'))openProfile($('plModal').dataset.uid);
+}
+async function friendSearch(){
+  if(!socOn()){$('frMsg').textContent='Войди в аккаунт, чтобы искать игроков.';return}
+  const q=$('frSearch').value.trim();if(q.length<2){$('frMsg').textContent='Введи минимум 2 символа.';return}
+  const r=await cloud.from('leaderboard').select(LB_COLS).ilike('nick','%'+q.replace(/[%_]/g,'')+'%').neq('user_id',socMe()).limit(10);
+  const host=$('frResults');if(r.error){host.innerHTML=`<div class="lb-empty">${esc(r.error.message)}</div>`;return}
+  r.data.forEach(x=>socP[x.user_id]=x);
+  host.innerHTML=r.data.length?r.data.map(x=>frRow(null,x.user_id,`<button class="primary" style="padding:8px 12px" data-act="add">➕ В ДРУЗЬЯ</button><button class="decoration-btn" data-act="view">👤</button>`)).join(''):'<div class="lb-empty">Никого не найдено.</div>';
+}
+function goChat(uid){if(!chatPeers.some(p=>p.user_id===uid))chatPeers.push({user_id:uid,nick:socNick(uid),last_seen:new Date().toISOString()});document.querySelector('[data-page="chat"]').click();openConv(uid)}
+function socClick(e){
+  const b=e.target.closest('[data-act]'),row=e.target.closest('[data-uid]');if(!row)return;const uid=row.dataset.uid;
+  if(!b||b.dataset.act==='view'){openProfile(uid);return}
+  if(b.dataset.act==='msg')goChat(uid);else friendAction(b.dataset.act,uid,b.dataset.fid);
+}
+
+function socBadgeSet(){const n=socFr.filter(f=>f.status==='pending'&&f.addressee===socMe()).length,b=$('frBadge');if(b){b.textContent=n;b.classList.toggle('hidden',!n)}}
+async function socBadge(){if(!socOn())return;const r=await cloud.from('friendships').select('id',{count:'exact',head:true}).eq('addressee',socMe()).eq('status','pending');const b=$('frBadge');if(b&&!r.error){b.textContent=r.count||0;b.classList.toggle('hidden',!r.count)}}
+setInterval(socBadge,60000);setTimeout(socBadge,4000);
+// ---------- Профиль игрока ----------
+async function openProfile(uid){
+  const m=$('plModal');m.dataset.uid=uid;m.classList.remove('hidden');
+  if(!socOn()){m.firstElementChild.innerHTML='<div class="lb-empty">Войди в аккаунт.</div>';return}
+  m.firstElementChild.innerHTML='<div class="lb-empty">Загрузка…</div>';
+  const mine=uid===socMe();
+  const [p,fr,cm]=await Promise.all([cloud.from('leaderboard').select(LB_COLS).eq('user_id',uid).maybeSingle(),mine?{data:[]}:cloud.from('friendships').select('*').or('and(requester.eq.'+socMe()+',addressee.eq.'+uid+'),and(requester.eq.'+uid+',addressee.eq.'+socMe()+')'),cloud.from('clan_members').select('clan_id,role').eq('user_id',uid).maybeSingle()]);
+  let clan=null;if(cm&&cm.data){const c=await cloud.from('clans').select('*').eq('id',cm.data.clan_id).maybeSingle();clan=c.data}
+  const d=mine?Object.assign({user_id:uid},lbStats()):p.data;
+  if(!d){m.firstElementChild.innerHTML='<button class="pl-x" data-close>✕</button><div class="lb-empty">Профиль не найден: игрок ещё не попал в таблицу лидеров.</div>';return}
+  socP[uid]=d;const f=(fr.data||[])[0];
+  const st=!f?'none':f.status==='accepted'?'friends':f.requester===socMe()?'out':'in';
+  const act=mine?'<div class="muted" style="font-size:12px">Это твой профиль</div>':
+    `<button class="primary" data-act="${st==='none'||st==='in'?'add':'rm'}" data-fid="${f?f.id:''}">${{none:'➕ В ДРУЗЬЯ',in:'✅ ПРИНЯТЬ ЗАЯВКУ',out:'⏳ ЗАЯВКА ОТПРАВЛЕНА · ОТМЕНИТЬ',friends:'✕ УДАЛИТЬ ИЗ ДРУЗЕЙ'}[st]}</button><button class="decoration-btn" data-act="msg">💬 НАПИСАТЬ</button>${isOwner?'<button class="decoration-btn" data-own-open="1" type="button">👑 АДМИН</button>':''}`;
+  const stat=(a,b)=>`<div class="stat"><small>${a}</small><b style="font-size:17px">${b}</b></div>`;
+  m.firstElementChild.innerHTML=`<button class="pl-x" data-close>✕</button><div class="pl-head"><div class="avatar" style="width:84px;height:76px;font-size:38px">${esc((d.nick||'?').charAt(0).toUpperCase())}</div><div style="min-width:0"><h2 style="margin:0;overflow-wrap:anywhere">${clan?`<span class="clan-tag">[${esc(clan.tag)}]</span> `:''}${d.premium?'💎 ':''}${esc(d.nick)}${ownBadge(uid)}</h2><div class="muted" style="font-size:12px">${dot(uid)}${chatOnline.has(uid)?'в сети':'не в сети'}${clan?' · 🛡️ '+esc(clan.name):''}</div></div></div><div class="stats" style="grid-template-columns:repeat(2,1fr)">${stat('УРОВЕНЬ',d.level+' · '+fmt(d.xp)+' XP')}${stat('КЕЙСОВ ОТКРЫТО',fmt(d.opened))}${stat('БАЛАНС',fmt(d.balance)+' CR')}${stat('ИНВЕНТАРЬ',fmt(d.inv_value)+' CR · '+d.inv_count+' шт.')}</div>${d.best_name?`<div class="muted" style="font-size:12px;margin-bottom:12px">🔥 Лучший дроп: <b>${esc(d.best_name)}</b> · ${fmt(d.best_price)} CR</div>`:''}<div class="pl-act" data-uid="${esc(uid)}">${act}</div>`;
+}
+
+// ---------- Кланы ----------
+async function loadClans(){
+  const box=$('clBody');
+  if(!socOn()){socClans=[];socMembers=[];socMsg.cl='Войди в аккаунт, чтобы создавать кланы и вступать в них.';renderClans();return}
+  const [c,m]=await Promise.all([cloud.from('clans').select('*').order('created_at',{ascending:false}).limit(100),cloud.from('clan_members').select('*').limit(1000)]);
+  if(c.error||m.error){socClans=[];socMembers=[];socMsg.cl=SOC_ERR(c.error||m.error);renderClans();return}
+  socMsg.cl='';
+  socClans=c.data;socMembers=m.data;
+  const mm=myClanMember();if(mm)await socLoadP(socMembers.filter(x=>x.clan_id===mm.clan_id).map(x=>x.user_id));
+  renderClans();
+}
+function renderClans(){
+  const box=$('clBody'),me=socMe(),mm=myClanMember(),cnt=id=>socMembers.filter(x=>x.clan_id===id).length;let h='';
+  if(mm){
+    const c=clanById(mm.clan_id);
+    if(c){
+      const ms=socMembers.filter(x=>x.clan_id===c.id).sort((a,b)=>(a.role==='owner'?-1:0)-(b.role==='owner'?-1:0)),isOwner=c.owner===me;
+      const xp=ms.reduce((s,x)=>s+((socP[x.user_id]||{}).xp||0),0),inv=ms.reduce((s,x)=>s+((socP[x.user_id]||{}).inv_value||0),0);
+      h+=`<div class="box" style="margin-bottom:12px"><div class="tag">МОЙ КЛАН</div><h2 style="margin:6px 0"><span class="clan-tag">[${esc(c.tag)}]</span> ${esc(c.name)}</h2><div class="stats" style="margin:10px 0"><div class="stat"><small>УЧАСТНИКОВ</small><b>${ms.length}/${CLAN_MAX}</b></div><div class="stat"><small>СУММАРНЫЙ XP</small><b>${fmt(xp)}</b></div><div class="stat"><small>ИНВЕНТАРЬ КЛАНА</small><b style="font-size:17px">${fmt(inv)} CR</b></div></div><button class="decoration-btn" id="clLeave">${isOwner?'🗑 РАСПУСТИТЬ КЛАН':'🚪 ПОКИНУТЬ КЛАН'}</button></div><h3 class="fr-h">СОСТАВ</h3>`+ms.map(x=>{const uid=x.user_id,p=socP[uid]||{};return `<div class="fr-row" data-uid="${esc(uid)}">${dot(uid)}${ava(uid)}<div class="fr-main"><div class="lb-name">${x.role==='owner'?'👑 ':''}${esc(socNick(uid))}${uid===me?' (ты)':''}</div><div class="lb-sub">Ур. ${p.level||1} · ${fmt(p.xp||0)} XP</div></div>${isOwner&&uid!==me?`<button class="decoration-btn" data-act="kick">ИСКЛЮЧИТЬ</button>`:''}</div>`}).join('');
+    }
+  }else{
+    h+=`<div class="box" style="margin-bottom:12px"><h3 style="margin:0 0 6px">🛡️ СОЗДАТЬ КЛАН · ${fmt(CLAN_COST)} CR</h3><p class="muted" style="font-size:12px;margin:0 0 6px">Название 3–20 символов, тег 2–4 латинские буквы или цифры. Участников — до ${CLAN_MAX}.</p><div class="market-bar"><input id="clName" class="input" maxlength="20" placeholder="Название клана"><input id="clTag" class="input" maxlength="4" placeholder="ТЕГ" style="max-width:100px;text-transform:uppercase"><button class="primary" id="clCreate">СОЗДАТЬ</button></div></div>`;
+  }
+  const list=socClans.filter(c=>!mm||c.id!==mm.clan_id).sort((a,b)=>cnt(b.id)-cnt(a.id));
+  h+=`<h3 class="fr-h">🏴 ВСЕ КЛАНЫ · ${socClans.length}</h3>`+(list.length?list.map(c=>`<div class="fr-row" data-cid="${c.id}"><span class="clan-tag big">${esc(c.tag)}</span><div class="fr-main"><div class="lb-name">${esc(c.name)}</div><div class="lb-sub">👥 ${cnt(c.id)}/${CLAN_MAX}</div></div>${!mm&&cnt(c.id)<CLAN_MAX?`<button class="primary" style="padding:8px 12px" data-join="${c.id}">ВСТУПИТЬ</button>`:''}</div>`).join(''):'<div class="muted" style="font-size:12px">Кланов пока нет — создай первый!</div>');
+  box.innerHTML=h;$('clMsg').textContent=socMsg.cl;
+  const cr=$('clCreate');if(cr)cr.onclick=createClan;const lv=$('clLeave');if(lv)lv.onclick=leaveClan;
+  box.querySelectorAll('[data-join]').forEach(b=>b.onclick=()=>joinClan(b.dataset.join));
+}
+async function clanDone(msg){socMsg.cl=msg||'';await loadClans();update()}
+async function createClan(){
+  if(!socOn()){socMsg.cl='Войди в аккаунт, чтобы создать клан.';$('clMsg').textContent=socMsg.cl;return}
+  const name=$('clName').value.trim().replace(/\s+/g,' '),tag=$('clTag').value.trim().toUpperCase();
+  if(name.length<3)return clanDone('Название слишком короткое (минимум 3 символа).');
+  if(!/^[A-Z0-9]{2,4}$/.test(tag))return clanDone('Тег: 2–4 латинские буквы или цифры.');
+  if(balance<CLAN_COST)return clanDone('Недостаточно кредитов: нужно '+fmt(CLAN_COST)+' CR.');
+  const c=await cloud.from('clans').insert({name,tag,owner:socMe()}).select().single();
+  if(c.error)return clanDone(/duplicate|unique/i.test(c.error.message)?'Клан с таким названием или тегом уже есть.':SOC_ERR(c.error));
+  const m=await cloud.from('clan_members').insert({user_id:socMe(),clan_id:c.data.id,role:'owner'});
+  if(m.error){await cloud.from('clans').delete().eq('id',c.data.id);return clanDone(SOC_ERR(m.error))}
+  balance-=CLAN_COST;clanDone('Клан «'+name+'» создан!');
+}
+async function joinClan(id){
+  const r=await cloud.from('clan_members').insert({user_id:socMe(),clan_id:id,role:'member'});
+  clanDone(r.error?(/duplicate|unique/i.test(r.error.message)?'Ты уже состоишь в клане.':SOC_ERR(r.error)):'Ты вступил в клан!');
+}
+async function leaveClan(){
+  const mm=myClanMember(),c=mm&&clanById(mm.clan_id);if(!c)return;
+  if(!confirm(c.owner===socMe()?'Распустить клан «'+c.name+'»? Все участники будут исключены.':'Покинуть клан «'+c.name+'»?'))return;
+  const r=c.owner===socMe()?await cloud.from('clans').delete().eq('id',c.id):await cloud.from('clan_members').delete().eq('user_id',socMe());
+  clanDone(r.error?SOC_ERR(r.error):'Готово.');
+}
+async function kickMember(uid){
+  const mm=myClanMember();if(!mm||!confirm('Исключить '+socNick(uid)+' из клана?'))return;
+  const r=await cloud.from('clan_members').delete().eq('user_id',uid).eq('clan_id',mm.clan_id);
+  clanDone(r.error?SOC_ERR(r.error):'Игрок исключён.');
+}
+(function initSocial(){
+  $('frBody').onclick=socClick;$('frResults').onclick=socClick;
+  $('clBody').onclick=e=>{const k=e.target.closest('[data-act="kick"]');if(k){kickMember(k.closest('[data-uid]').dataset.uid);return}if(e.target.closest('button'))return;const r=e.target.closest('[data-uid]');if(r)openProfile(r.dataset.uid)};
+  $('lbList').onclick=e=>{const r=e.target.closest('[data-uid]');if(r)openProfile(r.dataset.uid)};
+  $('plModal').onclick=e=>{if(e.target===$('plModal')||e.target.closest('[data-close]')){$('plModal').classList.add('hidden');return}const a=e.target.closest('[data-act]');if(!a)return;const uid=$('plModal').dataset.uid;
+    if(a.dataset.act==='msg'){$('plModal').classList.add('hidden');goChat(uid)}else friendAction(a.dataset.act,uid,a.dataset.fid)};
+  $('frSearchBtn').onclick=friendSearch;$('frSearch').onkeydown=e=>{if(e.key==='Enter')friendSearch()};
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')$('plModal').classList.add('hidden')});
+})();
+
+// ===================== 👑 OWNER =====================
+// Код проверяется только на сервере (owner_setup.sql). В этом файле его нет.
+const OWN_ERR=e=>{const m=String((e&&e.message)||e||'');if(/NOT_OWNER/.test(m))return 'Нет прав OWNER.';if(/CANNOT_BAN_OWNER/.test(m))return 'OWNER нельзя забанить.';if(/NO_MASS_WIPE/.test(m))return 'Обнулять всех сразу нельзя.';if(/does not exist|schema cache|Could not find/i.test(m))return 'Запусти owner_setup.sql в Supabase (SQL Editor).';return 'Ошибка: '+m};
+let ownTarget=null,ownGrantCh=null,ownSearchRows=[],ownBanNicks={};
+const ownBadge=uid=>uid&&ownerSet.has(uid)?'<span class="owner-badge">👑 OWNER</span>':'';
+const banActive=b=>!!b&&(!b.until||new Date(b.until)>new Date());
+function banText(b){return '🔨 Ты забанен в чате '+(b.until?'до '+new Date(b.until).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'навсегда')+(b.reason?' · причина: '+b.reason:'')}
+function ownMsg(t,id){const el=$(id||'ownMsg');if(el)el.textContent=t||''}
+
+async function loadOwners(){
+  if(!cloud||!currentUser)return;
+  const r=await cloud.from('site_owners').select('user_id');
+  if(r.error)return;
+  ownerSet=new Set(r.data.map(x=>x.user_id));
+  setOwner(ownerSet.has(currentUser.id));
+  if(chatReady)renderChatLog();
+}
+function setOwner(on){
+  isOwner=!!on;if(isOwner&&currentUser)ownerSet.add(currentUser.id);
+  $('ownerNav').classList.toggle('hidden',!isOwner);
+  update();if(!$('page-owner').classList.contains('hidden'))renderOwner();
+}
+async function loadMyBan(){
+  if(!cloud||!currentUser)return;
+  const r=await cloud.from('chat_bans').select('*').eq('user_id',currentUser.id).maybeSingle();
+  myBan=!r.error&&banActive(r.data)?r.data:null;
+}
+
+// ---- выдачи от OWNER: приходят мгновенно (realtime) + проверка раз в 30 сек ----
+function grantStart(){
+  if(!cloud||!currentUser||ownGrantCh)return;
+  ownGrantCh=cloud.channel('grants-'+currentUser.id)
+    .on('postgres_changes',{event:'INSERT',schema:'public',table:'admin_grants',filter:'target=eq.'+currentUser.id},()=>claimAdminGrants())
+    .subscribe();
+  claimAdminGrants();loadOwners();
+}
+function grantStop(){
+  if(ownGrantCh&&cloud)cloud.removeChannel(ownGrantCh);
+  ownGrantCh=null;isOwner=false;ownerSet=new Set();myBan=null;ownTarget=null;
+  $('ownerNav').classList.add('hidden');
+  if(!$('page-owner').classList.contains('hidden'))document.querySelector('[data-page="cases"]').click();
+}
+function applyGrant(g){
+  const out=[];
+  if(g.wipe){balance=5000;xp=0;items=[];opened=0;premium=false;try{localStorage.removeItem('skinzone_premium')}catch(e){}out.push('прогресс сброшен')}
+  if(g.set_balance!=null&&Number.isFinite(Number(g.set_balance))){balance=Math.max(0,Number(g.set_balance));out.push('баланс = '+fmt(balance)+' CR')}
+  const c=Number(g.credits)||0;if(c){balance=Math.max(0,balance+c);out.push((c>0?'+':'')+fmt(c)+' CR')}
+  const x=Number(g.xp)||0;if(x){xp=Math.max(0,xp+x);out.push((x>0?'+':'')+fmt(x)+' XP')}
+  const o=Number(g.opened)||0;if(o){opened=Math.max(0,opened+o);out.push((o>0?'+':'')+fmt(o)+' кейсов')}
+  if(g.skin_idx!=null&&skins[g.skin_idx]){const n=Math.min(50,Math.max(1,Number(g.skin_count)||1));for(let i=0;i<n;i++)items.unshift({s:skins[g.skin_idx],stat:false});out.push(skins[g.skin_idx][3]+' '+skins[g.skin_idx][0]+(n>1?' ×'+n:''))}
+  if(g.premium===true&&!premium){premium=true;try{localStorage.setItem('skinzone_premium','yes')}catch(e){}out.push('💎 PREMIUM')}
+  if(g.premium===false&&premium){premium=false;try{localStorage.removeItem('skinzone_premium')}catch(e){}out.push('PREMIUM снят')}
+  return out;
+}
+async function claimAdminGrants(){
+  if(!cloud||!currentUser||!marketReady||loadingCloud||claimAdminGrants.busy)return;
+  claimAdminGrants.busy=true;
+  try{
+    const {data,error}=await cloud.rpc('claim_admin_grants');
+    if(error||!data||!data.length)return;
+    const parts=[];data.sort((a,b)=>a.id-b.id).forEach(g=>parts.push(...applyGrant(g)));
+    const notes=data.map(g=>g.note).filter(Boolean);
+    const t='👑 Подарок от OWNER: '+(parts.join(', ')||'изменения применены')+(notes.length?' · «'+notes.join('», «')+'»':'');
+    $('caseStatus').textContent=t;voiceToast(t);
+    update();await persistNow();lbPush(true);
+  }finally{claimAdminGrants.busy=false}
+}
+
+// ---- секретный промокод ----
+async function tryOwnerCode(code){
+  const st=$('promoStatus');
+  if(!cloud||!currentUser){st.textContent='Промокод не найден.';return}
+  st.textContent='Проверяем код…';
+  const {data,error}=await cloud.rpc('claim_owner',{p_code:code});
+  if(error){st.textContent=/TOO_MANY/.test(String(error.message))?'Слишком много неверных кодов. Подожди 10 минут.':'Промокод не найден.';return}
+  if(!data){st.textContent='Промокод не найден.';return}
+  $('promoInput').value='';
+  const was=isOwner;setOwner(true);
+  st.textContent=was?'👑 Ты уже OWNER.':'👑 СТАТУС OWNER АКТИВИРОВАН! В меню появилась панель «👑 OWNER».';
+  if(chatReady)renderChatLog();
+}
+
+// ---- панель ----
+const ownNum=id=>{const v=parseInt(String($(id).value).replace(/[\s,_]/g,''),10);return Number.isFinite(v)?v:0};
+const ownNumOrNull=id=>{const s=String($(id).value).replace(/[\s,_]/g,'');if(s==='')return null;const v=parseInt(s,10);return Number.isFinite(v)?v:null};
+function ownSelf(g){
+  if(!isOwner)return;
+  const p=applyGrant(g);update();scheduleSave();lbPush(true);
+  ownMsg(p.length?'✅ Себе: '+p.join(', '):'Ничего не изменилось — заполни поля.','ownSelfMsg');
+}
+function ownSetTarget(t){ownTarget=t;renderOwnerTarget()}
+function renderOwnerTarget(){
+  const el=$('ownTargetBox');if(!el)return;
+  el.innerHTML=!ownTarget?'<span class="muted">Цель не выбрана — найди игрока или нажми «Всем»</span>':ownTarget==='all'?'🌍 <b>ВСЕ ИГРОКИ</b> <span class="muted">(из таблицы лидеров, кроме тебя)</span>':`🎯 <b>${esc(ownTarget.nick)}</b>${ownBadge(ownTarget.id)} <span class="muted" style="font-size:10px">${esc(ownTarget.id.slice(0,8))}…</span>`;
+  $('ownWipe').disabled=!ownTarget||ownTarget==='all';$('ownLbDel').disabled=!ownTarget||ownTarget==='all';
+  $('ownBan').disabled=!ownTarget||ownTarget==='all';$('ownUnban').disabled=!ownTarget||ownTarget==='all';
+}
+async function ownSearch(){
+  if(!cloud||!currentUser)return;
+  const q=$('ownSearch').value.trim().replace(/[%_,()]/g,'');
+  let r=cloud.from('leaderboard').select('user_id,nick,level,balance,premium');
+  r=q?r.ilike('nick','%'+q+'%'):r.order('updated_at',{ascending:false});
+  const {data,error}=await r.limit(15);
+  if(error){$('ownResults').innerHTML=`<div class="muted" style="font-size:12px">${esc(OWN_ERR(error))}</div>`;return}
+  ownSearchRows=data||[];
+  $('ownResults').innerHTML=ownSearchRows.length?ownSearchRows.map(x=>`<button class="own-pick" data-pick="${esc(x.user_id)}" type="button"><span class="dot ${chatOnline.has(x.user_id)?'on':''}"></span><span class="cn">${x.premium?'💎 ':''}${esc(x.nick)}${ownBadge(x.user_id)}</span><small>ур. ${x.level} · ${fmt(x.balance)} CR</small></button>`).join(''):'<div class="muted" style="font-size:12px">Никого не найдено.</div>';
+}
+async function ownGrant(extra){
+  if(!isOwner)return;
+  if(!ownTarget){ownMsg('Сначала выбери игрока или «Всем».');return}
+  const all=ownTarget==='all',skin=$('ownSkin').value;
+  const prem=$('ownPrem').value;
+  const args=Object.assign({p_target:all?null:ownTarget.id,p_credits:ownNum('ownCr'),p_xp:ownNum('ownXp'),p_opened:ownNum('ownOpened'),
+    p_skin:skin===''?null:Number(skin),p_skin_count:Math.max(1,Math.min(50,ownNum('ownSkinN')||1)),
+    p_premium:prem===''?null:prem==='1',p_set_balance:ownNumOrNull('ownSetBal'),p_wipe:false,p_note:$('ownNote').value.trim()||null},extra||{});
+  const empty=!args.p_wipe&&!args.p_credits&&!args.p_xp&&!args.p_opened&&args.p_skin==null&&args.p_premium==null&&args.p_set_balance==null;
+  if(empty){ownMsg('Заполни хотя бы одно поле.');return}
+  if(all&&!confirm('Отправить это ВСЕМ игрокам?'))return;
+  ownMsg('Отправляем…');
+  const {data,error}=await cloud.rpc('admin_grant',args);
+  if(error){ownMsg(OWN_ERR(error));return}
+  ownMsg('✅ Готово: '+(data||0)+' игрок(ов). Онлайн-игроки получат сразу, остальные — при следующем входе.');
+  if(!all&&ownTarget.id===currentUser.id)claimAdminGrants();
+}
+async function ownWipe(){
+  if(!ownTarget||ownTarget==='all')return;
+  if(!confirm('Обнулить весь прогресс игрока '+ownTarget.nick+'? (баланс 5 000, инвентарь, XP и кейсы — в ноль)'))return;
+  ownGrant({p_credits:0,p_xp:0,p_opened:0,p_skin:null,p_premium:null,p_set_balance:null,p_wipe:true});
+}
+async function ownLbDel(){
+  if(!ownTarget||ownTarget==='all')return;
+  if(!confirm('Убрать '+ownTarget.nick+' из таблицы лидеров? (вернётся, когда снова зайдёт в игру)'))return;
+  const {error}=await cloud.rpc('admin_lb_remove',{p_target:ownTarget.id});
+  ownMsg(error?OWN_ERR(error):'🗑 Убран из таблицы лидеров.');
+}
+async function ownBanUser(uid,minutes,reason,msgId){
+  const {error}=await cloud.rpc('admin_ban',{p_target:uid,p_minutes:minutes,p_reason:reason||null});
+  ownMsg(error?OWN_ERR(error):'🔨 Забанен в чате '+(minutes?'на '+ownDur(minutes):'навсегда')+'.',msgId||'ownModMsg');
+  if(!error)loadBans();return !error;
+}
+async function ownUnbanUser(uid,msgId){
+  const {error}=await cloud.rpc('admin_unban',{p_target:uid});
+  ownMsg(error?OWN_ERR(error):'✅ Разбанен.',msgId||'ownModMsg');if(!error)loadBans();
+}
+const ownDur=m=>m<60?m+' мин':m<1440?Math.round(m/60)+' ч':Math.round(m/1440)+' дн';
+async function loadBans(){
+  const host=$('ownBans');if(!host||!cloud||!currentUser||!isOwner)return;
+  const r=await cloud.from('chat_bans').select('*').order('created_at',{ascending:false}).limit(100);
+  if(r.error){host.innerHTML=`<div class="muted" style="font-size:12px">${esc(OWN_ERR(r.error))}</div>`;return}
+  const list=r.data.filter(banActive);
+  const need=list.map(b=>b.user_id).filter(id=>!ownBanNicks[id]);
+  if(need.length){const n=await cloud.from('leaderboard').select('user_id,nick').in('user_id',need);(n.data||[]).forEach(x=>ownBanNicks[x.user_id]=x.nick)}
+  const nickOf=id=>ownBanNicks[id]||(chatPeers.find(p=>p.user_id===id)||{}).nick||id.slice(0,8)+'…';
+  host.innerHTML=list.length?list.map(b=>`<div class="own-ban"><div style="min-width:0"><b>${esc(nickOf(b.user_id))}</b><div class="muted" style="font-size:11px">${b.until?'до '+new Date(b.until).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'навсегда'}${b.reason?' · '+esc(b.reason):''}</div></div><button class="decoration-btn" data-unban="${esc(b.user_id)}" type="button">РАЗБАН</button></div>`).join(''):'<div class="muted" style="font-size:12px">Банов нет. Тишина и порядок 😇</div>';
+}
+async function ownAnnounce(){
+  const t=$('ownAnn').value.trim().slice(0,480);if(!t){ownMsg('Напиши текст объявления.','ownModMsg');return}
+  if(!chatReady||chatSetupErr){ownMsg('Чат не подключён.','ownModMsg');return}
+  const {data,error}=await cloud.from('chat_messages').insert({sender_id:currentUser.id,sender_nick:nick.slice(0,20),body:'📢 '+t,image:null,recipient_id:null}).select().single();
+  if(error){ownMsg(chatErr(error),'ownModMsg');return}
+  $('ownAnn').value='';onChatInsert(data);ownMsg('📢 Объявление отправлено в общий чат.','ownModMsg');
+}
+async function ownClearChat(){
+  if(!confirm('Удалить ВСЕ сообщения общего чата? Личные сообщения не тронутся.'))return;
+  const {data,error}=await cloud.rpc('admin_clear_chat');
+  if(error){ownMsg(OWN_ERR(error),'ownModMsg');return}
+  chatMsgs=chatMsgs.filter(m=>m.recipient_id!=null);renderChatLog();
+  ownMsg('🧹 Общий чат очищен: удалено '+(data||0)+' сообщений.','ownModMsg');
+}
+function renderOwner(){
+  $('ownLocked').classList.toggle('hidden',isOwner);$('ownBody').classList.toggle('hidden',!isOwner);
+  if(!isOwner)return;
+  $('ownMe').innerHTML=`Баланс <b>${fmt(balance)} CR</b> · Ур. <b>${Math.floor(xp/500)+1}</b> · Кейсов <b>${fmt(opened)}</b> · Предметов <b>${items.length}</b> · ${premium?'💎 PREMIUM':'без Premium'}`;
+  renderOwnerTarget();loadBans();if(!ownSearchRows.length)ownSearch();
+}
+// мини-окно бана прямо из чата
+function ownBanDialog(uid,who){
+  const m=$('plModal');m.dataset.uid=uid;m.classList.remove('hidden');
+  m.firstElementChild.innerHTML=`<button class="pl-x" data-close>✕</button><div class="tag">👑 OWNER · МОДЕРАЦИЯ</div><h2 style="margin:8px 0 4px;overflow-wrap:anywhere">🔨 ${esc(who)}</h2><p class="muted" style="font-size:12px;margin-top:0">Забаненный не сможет писать в общий чат и в личку.</p><input class="input" id="ownDlgReason" maxlength="200" placeholder="Причина (необязательно)"><div class="own-quick">${[[10,'10 мин'],[60,'1 час'],[1440,'1 день'],[10080,'7 дней'],['','Навсегда']].map(([v,l])=>`<button class="decoration-btn" data-own-ban="${v}" type="button">${l}</button>`).join('')}</div><div class="own-quick"><button class="decoration-btn" data-own-unban="1" type="button">✅ Разбанить</button><button class="decoration-btn" data-own-target="1" type="button">🎯 Открыть в панели</button></div><p class="muted" id="ownDlgMsg" style="font-size:12px;min-height:16px"></p>`;
+  m.firstElementChild.dataset.nick=who;
+}
+function ownOpenTarget(uid,who){ownSetTarget({id:uid,nick:who||'Игрок'});$('plModal').classList.add('hidden');document.querySelector('[data-page="owner"]').click()}
+
+(function initOwner(){
+  $('ownSkin').innerHTML='<option value="">— без скина —</option>'+skins.map((s,i)=>`<option value="${i}">${s[3]} ${esc(s[0])} · ${esc(s[1])} · ${fmt(s[2])} CR</option>`).join('');
+  $('ownSelfSkin').innerHTML=skins.map((s,i)=>`<option value="${i}">${s[3]} ${esc(s[0])} · ${fmt(s[2])} CR</option>`).join('');
+  document.querySelectorAll('[data-self]').forEach(b=>b.onclick=()=>{const [k,v]=b.dataset.self.split(':');
+    if(k==='prem')ownSelf({premium:!premium});else if(k==='max')ownSelf({set_balance:999999999999,xp:Math.max(0,49500-xp)});else ownSelf({[k]:Number(v)})});
+  $('ownSelfAdd').onclick=()=>ownSelf({credits:ownNum('ownSelfCr'),xp:ownNum('ownSelfXp'),opened:ownNum('ownSelfOpened')});
+  $('ownSelfSet').onclick=()=>{const v=ownNumOrNull('ownSelfBal');if(v==null){ownMsg('Введи баланс.','ownSelfMsg');return}ownSelf({set_balance:v})};
+  $('ownSelfGive').onclick=()=>ownSelf({skin_idx:Number($('ownSelfSkin').value),skin_count:Math.max(1,Math.min(50,ownNum('ownSelfSkinN')||1))});
+  $('ownSearchBtn').onclick=ownSearch;$('ownSearch').onkeydown=e=>{if(e.key==='Enter')ownSearch()};
+  $('ownResults').onclick=e=>{const b=e.target.closest('[data-pick]');if(!b)return;const r=ownSearchRows.find(x=>x.user_id===b.dataset.pick);if(r)ownSetTarget({id:r.user_id,nick:r.nick})};
+  $('ownAll').onclick=()=>ownSetTarget('all');
+  $('ownGive').onclick=()=>ownGrant();$('ownWipe').onclick=ownWipe;$('ownLbDel').onclick=ownLbDel;
+  $('ownBan').onclick=()=>{if(ownTarget&&ownTarget!=='all'){const v=$('ownBanDur').value;ownBanUser(ownTarget.id,v===''?null:Number(v),$('ownBanReason').value.trim())}};
+  $('ownUnban').onclick=()=>{if(ownTarget&&ownTarget!=='all')ownUnbanUser(ownTarget.id)};
+  $('ownBans').onclick=e=>{const b=e.target.closest('[data-unban]');if(b)ownUnbanUser(b.dataset.unban)};
+  $('ownAnnBtn').onclick=ownAnnounce;$('ownClear').onclick=ownClearChat;
+  $('plModal').addEventListener('click',e=>{
+    const m=$('plModal'),uid=m.dataset.uid,who=m.firstElementChild.dataset.nick||(socP[uid]&&socP[uid].nick)||'Игрок';
+    const b=e.target.closest('[data-own-ban]');if(b){const v=b.dataset.ownBan;ownBanUser(uid,v===''?null:Number(v),($('ownDlgReason')||{}).value,'ownDlgMsg');return}
+    if(e.target.closest('[data-own-unban]')){ownUnbanUser(uid,'ownDlgMsg');return}
+    if(e.target.closest('[data-own-target]')){ownOpenTarget(uid,who);return}
+    if(e.target.closest('[data-own-open]')){ownOpenTarget(uid,(socP[uid]&&socP[uid].nick)||who)}
+  });
+})();
+})();
+</script></body></html>
